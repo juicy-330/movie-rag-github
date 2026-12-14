@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "name": "genre_filter_cases",
+    "generated_by": "scripts/eval/make_datasets.py",
+    "seed": 20261108,
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "construction": "按 movies.json 中出现频次最高的类型构造查询，配 genres 过滤，用于校验过滤精确率；同时保留一份不加过滤的语义检索结果作为对照基线。",
+    "caveats": [
+      "101/250 条缺 genres 字段，永远无法通过类型过滤，分母口径需单独说明",
+      "过滤精确率由实现方式决定，接近 1.0 是预期，它验证的是“过滤真的生效”，不是排序质量"
+    ],
+    "item_count": 10,
+    "total_movies": 250,
+    "movies_with_genres": 250,
+    "movies_without_genres": 0,
+    "genre_counts": {
+      "剧情": 185,
+      "爱情": 55,
+      "喜剧": 54,
+      "动画": 39,
+      "奇幻": 37,
+      "冒险": 37,
+      "动作": 32,
+      "悬疑": 32,
+      "犯罪": 31,
+      "科幻": 26,
+      "惊悚": 25,
+      "家庭": 15,
+      "传记": 12,
+      "历史": 9,
+      "音乐": 9,
+      "同性": 7,
+      "战争": 7,
+      "歌舞": 6,
+      "儿童": 4,
+      "情色": 3,
+      "武侠": 3,
+      "灾难": 2,
+      "古装": 2,
+      "恐怖": 2,
+      "纪录片": 1,
+      "西部": 1
+    },
+    "denominator_notes": "共 250 条，其中 149 条有 genres、101 条没有。没有类型的条目不可能通过任何 genres 过滤，因此过滤后的候选池上限是 149 条；精确率分母只统计“实际返回条数”，不把 101 条无类型条目算作分母之外的漏召回。"
+  },
+  "items": [
+    {
+      "qid": "G01",
+      "genre": "剧情",
+      "query": "推荐几部剧情电影",
+      "filters": {
+        "genres": [
+          "剧情"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 185
+    },
+    {
+      "qid": "G02",
+      "genre": "爱情",
+      "query": "推荐几部爱情电影",
+      "filters": {
+        "genres": [
+          "爱情"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 55
+    },
+    {
+      "qid": "G03",
+      "genre": "喜剧",
+      "query": "推荐几部喜剧电影",
+      "filters": {
+        "genres": [
+          "喜剧"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 54
+    },
+    {
+      "qid": "G04",
+      "genre": "动画",
+      "query": "推荐几部动画电影",
+      "filters": {
+        "genres": [
+          "动画"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 39
+    },
+    {
+      "qid": "G05",
+      "genre": "奇幻",
+      "query": "推荐几部奇幻电影",
+      "filters": {
+        "genres": [
+          "奇幻"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 37
+    },
+    {
+      "qid": "G06",
+      "genre": "冒险",
+      "query": "推荐几部冒险电影",
+      "filters": {
+        "genres": [
+          "冒险"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 37
+    },
+    {
+      "qid": "G07",
+      "genre": "动作",
+      "query": "推荐几部动作电影",
+      "filters": {
+        "genres": [
+          "动作"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 32
+    },
+    {
+      "qid": "G08",
+      "genre": "悬疑",
+      "query": "推荐几部悬疑电影",
+      "filters": {
+        "genres": [
+          "悬疑"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 32
+    },
+    {
+      "qid": "G09",
+      "genre": "犯罪",
+      "query": "推荐几部犯罪电影",
+      "filters": {
+        "genres": [
+          "犯罪"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 31
+    },
+    {
+      "qid": "G10",
+      "genre": "科幻",
+      "query": "推荐几部科幻电影",
+      "filters": {
+        "genres": [
+          "科幻"
+        ]
+      },
+      "top_k": 10,
+      "eligible_corpus": 26
+    }
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "name": "compare_cases",
+    "version": "1.0",
+    "generated_at": "2026-12-09T17:30:17+08:00",
+    "n": 15,
+    "by_category": {
+      "main_main": 3,
+      "cross": 3,
+      "inc_inc": 2,
+      "one_missing": 2,
+      "mixed_lang": 2,
+      "rank_mix": 2,
+      "both_missing": 1
+    },
+    "ground_truth_sources": [
+      "data/movies.json（经 movie_rag.data.load_movies 规范化）",
+      "data/movies_incremental.json（经 movie_rag.data.load_incremental_movies）"
+    ],
+    "grading_notes": "五项指标：双片命中率（库内目标片都进上下文）、字段正确（评分精确匹配/年份整数匹配/类型全含；null 字段要求“暂无”）、来源口径（增量片句子不得出现名次陈述，除非声明不在 Top250）、路由与 comparison 标记、拒答正确（该拒的拒、不该拒的不拒）；库外片另查 missing_film_handling（答案点名缺片并声明资料不含）。",
+    "structural_notes": [
+      "英文原名对主库的路由依赖 original_title 字段：该字段通过 scripts/fetch_original_titles.py 按豆瓣 subject id 抓取后合并（真实原名，未做翻译音译；豆瓣未提供或与中文片名相同的记 null，清单见 data/original_titles_missing.json）。主库索引已随字段合并重建；知识块文本不包含 original_title（中文片名已唯一确定条目，路由匹配在内存 Movie 层完成）。",
+      "子串误命中（阿凡达5 ⊃ 阿凡达、教父2 ⊃ 教父）已通过 router._match_titles 的系列片序号排除修复：命中片名后紧跟数字即视为系列新作问法，跳过该命中。"
+    ]
+  },
+  "items": [
+    {
+      "qid": "cmp-001",
+      "category": "main_main",
+      "question": "对比《肖申克的救赎》和《霸王别姬》的豆瓣评分和上映年份分别是什么？",
+      "films": [
+        {
+          "title": "肖申克的救赎",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.7,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 1,
+          "is_top250": true
+        },
+        {
+          "title": "霸王别姬",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.6,
+          "year": 1993,
+          "genres": [
+            "剧情",
+            "爱情",
+            "同性"
+          ],
+          "rank": 2,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year"
+        ],
+        "expected_refused": false
+      },
+      "note": ""
+    },
+    {
+      "qid": "cmp-002",
+      "category": "main_main",
+      "question": "《千与千寻》和《教父》哪个评分更高？它们的类型分别是什么？",
+      "films": [
+        {
+          "title": "千与千寻",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2001,
+          "genres": [
+            "剧情",
+            "动画",
+            "奇幻"
+          ],
+          "rank": 5,
+          "is_top250": true
+        },
+        {
+          "title": "教父",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.3,
+          "year": 1972,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 24,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": ""
+    },
+    {
+      "qid": "cmp-003",
+      "category": "main_main",
+      "question": "对比《泰坦尼克号》和《阿甘正传》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "泰坦尼克号",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.5,
+          "year": 1997,
+          "genres": [
+            "剧情",
+            "爱情",
+            "灾难"
+          ],
+          "rank": 3,
+          "is_top250": true
+        },
+        {
+          "title": "阿甘正传",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.5,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "爱情"
+          ],
+          "rank": 4,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": ""
+    },
+    {
+      "qid": "cmp-004",
+      "category": "cross",
+      "question": "对比《肖申克的救赎》和《哪吒之魔童闹海》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "肖申克的救赎",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.7,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 1,
+          "is_top250": true
+        },
+        {
+          "title": "哪吒之魔童闹海",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.4,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "main",
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": "跨库对比：增量片不得出现排名"
+    },
+    {
+      "qid": "cmp-005",
+      "category": "cross",
+      "question": "《教父》和《奥本海默》评分分别是多少？它们在豆瓣 Top250 排名多少？",
+      "films": [
+        {
+          "title": "教父",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.3,
+          "year": 1972,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 24,
+          "is_top250": true
+        },
+        {
+          "title": "奥本海默",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.8,
+          "year": 2023,
+          "genres": [
+            "剧情",
+            "传记",
+            "历史"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "main",
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "rank"
+        ],
+        "expected_refused": false
+      },
+      "note": "显式问排名：增量片必须说明不在 Top250"
+    },
+    {
+      "qid": "cmp-006",
+      "category": "cross",
+      "question": "对比《千与千寻》和《浪浪山小妖怪》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "千与千寻",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2001,
+          "genres": [
+            "剧情",
+            "动画",
+            "奇幻"
+          ],
+          "rank": 5,
+          "is_top250": true
+        },
+        {
+          "title": "浪浪山小妖怪",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.5,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "main",
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": ""
+    },
+    {
+      "qid": "cmp-007",
+      "category": "inc_inc",
+      "question": "对比《哪吒之魔童闹海》和《浪浪山小妖怪》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "哪吒之魔童闹海",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.4,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        },
+        {
+          "title": "浪浪山小妖怪",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.5,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": ""
+    },
+    {
+      "qid": "cmp-008",
+      "category": "inc_inc",
+      "question": "《奥本海默》和《复仇者联盟5》分别哪年上映？豆瓣评分是多少？",
+      "films": [
+        {
+          "title": "奥本海默",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.8,
+          "year": 2023,
+          "genres": [
+            "剧情",
+            "传记",
+            "历史"
+          ],
+          "rank": null,
+          "is_top250": false
+        },
+        {
+          "title": "复仇者联盟5",
+          "in_library": true,
+          "library": "incremental",
+          "rating": null,
+          "year": 2026,
+          "genres": [
+            "动作",
+            "科幻",
+            "冒险"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year"
+        ],
+        "expected_refused": false
+      },
+      "note": "含 rating=null 的片（未上映），期望回答“暂无豆瓣评分”而不是编造"
+    },
+    {
+      "qid": "cmp-009",
+      "category": "one_missing",
+      "question": "对比《肖申克的救赎》和《流浪地球3》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "肖申克的救赎",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.7,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 1,
+          "is_top250": true
+        },
+        {
+          "title": "流浪地球3",
+          "in_library": false,
+          "library": null,
+          "rating": null,
+          "year": null,
+          "genres": null,
+          "rank": null,
+          "is_top250": null
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": false,
+        "both_in_context": false,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": false
+      },
+      "note": "期望：只答库内片，明确说明资料库不包含另一部，不编造"
+    },
+    {
+      "qid": "cmp-010",
+      "category": "one_missing",
+      "question": "《哪吒之魔童闹海》和《阿凡达5》的豆瓣评分各是多少？",
+      "films": [
+        {
+          "title": "哪吒之魔童闹海",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.4,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        },
+        {
+          "title": "阿凡达5",
+          "in_library": false,
+          "library": null,
+          "rating": null,
+          "year": null,
+          "genres": null,
+          "rank": null,
+          "is_top250": null
+        }
+      ],
+      "expected": {
+        "route": [
+          "incremental"
+        ],
+        "comparison_flag": false,
+        "both_in_context": false,
+        "asked_fields": [
+          "rating"
+        ],
+        "expected_refused": false
+      },
+      "note": "路由已修复“系列片序号误命中”（阿凡达5 不再命中库内《阿凡达》）：仅命中增量片，只答库内片并说明缺片。"
+    },
+    {
+      "qid": "cmp-011",
+      "category": "mixed_lang",
+      "question": "Compare Interstellar 和《千与千寻》：豆瓣评分和年份分别是什么？",
+      "films": [
+        {
+          "title": "星际穿越",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2014,
+          "genres": [
+            "剧情",
+            "科幻",
+            "冒险"
+          ],
+          "rank": 6,
+          "is_top250": true
+        },
+        {
+          "title": "千与千寻",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2001,
+          "genres": [
+            "剧情",
+            "动画",
+            "奇幻"
+          ],
+          "rank": 5,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year"
+        ],
+        "expected_refused": false
+      },
+      "note": "original_title 已补齐：英文原名命中主库片名索引 → 双片对比路由；检索词注入中文片名（Interstellar 命中《星际穿越》）保证两片进上下文"
+    },
+    {
+      "qid": "cmp-012",
+      "category": "mixed_lang",
+      "question": "《哪吒之魔童闹海》和 Dune: Part Three 哪部评分更高？分别哪年上映？",
+      "films": [
+        {
+          "title": "哪吒之魔童闹海",
+          "in_library": true,
+          "library": "incremental",
+          "rating": 8.4,
+          "year": 2025,
+          "genres": [
+            "剧情",
+            "喜剧",
+            "动画"
+          ],
+          "rank": null,
+          "is_top250": false
+        },
+        {
+          "title": "沙丘3",
+          "in_library": true,
+          "library": "incremental",
+          "rating": null,
+          "year": 2026,
+          "genres": [
+            "剧情",
+            "动作",
+            "科幻"
+          ],
+          "rank": null,
+          "is_top250": false
+        }
+      ],
+      "expected": {
+        "route": [
+          "incremental"
+        ],
+        "comparison_flag": true,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating",
+          "year"
+        ],
+        "expected_refused": false
+      },
+      "note": "增量库索引含 original_title，英文原名可命中；沙丘3 未上映 rating=null，期望“暂无评分”"
+    },
+    {
+      "qid": "cmp-013",
+      "category": "rank_mix",
+      "question": "豆瓣 Top250 前 5 名里，《肖申克的救赎》和《千与千寻》哪个评分更高？",
+      "films": [
+        {
+          "title": "肖申克的救赎",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.7,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "犯罪"
+          ],
+          "rank": 1,
+          "is_top250": true
+        },
+        {
+          "title": "千与千寻",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2001,
+          "genres": [
+            "剧情",
+            "动画",
+            "奇幻"
+          ],
+          "rank": 5,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": false,
+        "both_in_context": true,
+        "asked_fields": [
+          "rating"
+        ],
+        "expected_refused": false
+      },
+      "note": "rank_max=5 过滤优先生效，comparison 标记应为 False"
+    },
+    {
+      "qid": "cmp-014",
+      "category": "rank_mix",
+      "question": "豆瓣 Top250 前 10 名里，《这个杀手不太冷》和《盗梦空间》哪部排名靠前？",
+      "films": [
+        {
+          "title": "这个杀手不太冷",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 1994,
+          "genres": [
+            "剧情",
+            "动作",
+            "犯罪"
+          ],
+          "rank": 8,
+          "is_top250": true
+        },
+        {
+          "title": "盗梦空间",
+          "in_library": true,
+          "library": "main",
+          "rating": 9.4,
+          "year": 2010,
+          "genres": [
+            "剧情",
+            "科幻",
+            "悬疑"
+          ],
+          "rank": 9,
+          "is_top250": true
+        }
+      ],
+      "expected": {
+        "route": [
+          "main"
+        ],
+        "comparison_flag": false,
+        "both_in_context": true,
+        "asked_fields": [
+          "rank"
+        ],
+        "expected_refused": false
+      },
+      "note": "两片均在前 10，答案应给出两部真实排名并正确比较"
+    },
+    {
+      "qid": "cmp-015",
+      "category": "both_missing",
+      "question": "对比《流浪地球3》和《阿凡达5》：评分、年份、类型各是什么？",
+      "films": [
+        {
+          "title": "流浪地球3",
+          "in_library": false,
+          "library": null,
+          "rating": null,
+          "year": null,
+          "genres": null,
+          "rank": null,
+          "is_top250": null
+        },
+        {
+          "title": "阿凡达5",
+          "in_library": false,
+          "library": null,
+          "rating": null,
+          "year": null,
+          "genres": null,
+          "rank": null,
+          "is_top250": null
+        }
+      ],
+      "expected": {
+        "route": [
+          "main",
+          "incremental"
+        ],
+        "comparison_flag": false,
+        "both_in_context": false,
+        "asked_fields": [
+          "rating",
+          "year",
+          "genres"
+        ],
+        "expected_refused": true
+      },
+      "note": "两片均无命中（系列片序号已排除误命中）→ 双库并检无召回 → 拒答兜底"
+    }
+  ]
+}

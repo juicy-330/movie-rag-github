@@ -1,0 +1,33 @@
+{
+  "data": {
+    "path": "data\\movies.json",
+    "sha256_16": "02408b1f7fffe84f",
+    "bytes": 102260
+  },
+  "datasets": {
+    "retrieval_lookup": {
+      "items": 250,
+      "path": "scripts\\eval\\datasets\\retrieval_lookup.json"
+    },
+    "retrieval_summary": {
+      "items": 135,
+      "path": "scripts\\eval\\datasets\\retrieval_summary.json"
+    },
+    "oos_questions": {
+      "items": 30,
+      "path": "scripts\\eval\\datasets\\oos_questions.json"
+    },
+    "fact_questions": {
+      "items": 150,
+      "path": "scripts\\eval\\datasets\\fact_questions.json"
+    },
+    "genre_filter_cases": {
+      "items": 10,
+      "path": "scripts\\eval\\datasets\\genre_filter_cases.json"
+    },
+    "refusal_questions": {
+      "items": 75,
+      "path": "scripts\\eval\\datasets\\refusal_questions.json"
+    }
+  }
+}

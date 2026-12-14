@@ -1,0 +1,23 @@
+{
+  "status": "executed",
+  "layers": {
+    "3": {
+      "generated": 150,
+      "format_ok_rate": 1.0,
+      "structured_output_rate": 1.0,
+      "voluntary_json_rate": null,
+      "retry_recovery_rate": null,
+      "citation_valid_rate": 1.0,
+      "unsupported_claim_rate": 0.06,
+      "retried": 0
+    }
+  },
+  "metrics": {
+    "format_ok_rate": 1.0,
+    "retry_recovery_rate": null,
+    "citation_valid_rate": 1.0,
+    "unsupported_claim_rate": 0.06
+  },
+  "sample_size": 150,
+  "note": "各层分别计算后按层做等权平均；sample_size 为真实调用过模型的问题总数"
+}

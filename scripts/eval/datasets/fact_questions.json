@@ -1,0 +1,1988 @@
+{
+  "meta": {
+    "name": "fact_questions",
+    "generated_by": "scripts/eval/make_datasets.py",
+    "seed": 20261108,
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "construction": "从 movies.json 确定性抽样 50 部（seed=20261108），每部自动生成导演/评分/排名三类题，答案直接取自数据字段，不引入外部知识。",
+    "caveats": [
+      "抽样只保证确定性，不保证难度分层",
+      "评分存在大量并列（8.8 分 42 部），评分题的正确性依赖检索是否定位到正确影片"
+    ],
+    "item_count": 150,
+    "sampled_movies": 50,
+    "by_type": {
+      "director": 50,
+      "rating": 50,
+      "rank": 50
+    },
+    "sampled_ranks": [
+      1,
+      4,
+      21,
+      22,
+      25,
+      28,
+      48,
+      52,
+      58,
+      68,
+      77,
+      84,
+      86,
+      96,
+      99,
+      101,
+      103,
+      104,
+      109,
+      111,
+      116,
+      120,
+      126,
+      128,
+      141,
+      142,
+      145,
+      168,
+      172,
+      176,
+      177,
+      180,
+      196,
+      198,
+      199,
+      202,
+      209,
+      219,
+      220,
+      221,
+      228,
+      230,
+      232,
+      233,
+      236,
+      239,
+      240,
+      243,
+      246,
+      249
+    ],
+    "grading_notes": {
+      "rating": "数字精确匹配（9.7 不能写成 9.70 以外的值；答案中任一数字等于真实评分即算对）",
+      "rank": "从“第N名/排名N/TopN/N/250”提取整数，与真实排名精确匹配",
+      "director": "人名允许中英文包含匹配；多导演需全部出现"
+    }
+  },
+  "items": [
+    {
+      "movie_id": "1292052",
+      "title": "肖申克的救赎",
+      "rank": 1,
+      "qid": "F001",
+      "type": "director",
+      "question": "《肖申克的救赎》的导演是谁？",
+      "expected": {
+        "value": [
+          "弗兰克·德拉邦特 Frank Darabont"
+        ],
+        "display": "弗兰克·德拉邦特 Frank Darabont"
+      }
+    },
+    {
+      "movie_id": "1292052",
+      "title": "肖申克的救赎",
+      "rank": 1,
+      "qid": "F002",
+      "type": "rating",
+      "question": "《肖申克的救赎》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.7,
+        "display": "9.7"
+      }
+    },
+    {
+      "movie_id": "1292052",
+      "title": "肖申克的救赎",
+      "rank": 1,
+      "qid": "F003",
+      "type": "rank",
+      "question": "《肖申克的救赎》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 1,
+        "display": "第 1 名"
+      }
+    },
+    {
+      "movie_id": "1292720",
+      "title": "阿甘正传",
+      "rank": 4,
+      "qid": "F004",
+      "type": "director",
+      "question": "《阿甘正传》的导演是谁？",
+      "expected": {
+        "value": [
+          "罗伯特·泽米吉斯 Robert Zemeckis"
+        ],
+        "display": "罗伯特·泽米吉斯 Robert Zemeckis"
+      }
+    },
+    {
+      "movie_id": "1292720",
+      "title": "阿甘正传",
+      "rank": 4,
+      "qid": "F005",
+      "type": "rating",
+      "question": "《阿甘正传》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.5,
+        "display": "9.5"
+      }
+    },
+    {
+      "movie_id": "1292720",
+      "title": "阿甘正传",
+      "rank": 4,
+      "qid": "F006",
+      "type": "rank",
+      "question": "《阿甘正传》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 4,
+        "display": "第 4 名"
+      }
+    },
+    {
+      "movie_id": "1292213",
+      "title": "大话西游之大圣娶亲",
+      "rank": 21,
+      "qid": "F007",
+      "type": "director",
+      "question": "《大话西游之大圣娶亲》的导演是谁？",
+      "expected": {
+        "value": [
+          "刘镇伟 Jeffrey Lau"
+        ],
+        "display": "刘镇伟 Jeffrey Lau"
+      }
+    },
+    {
+      "movie_id": "1292213",
+      "title": "大话西游之大圣娶亲",
+      "rank": 21,
+      "qid": "F008",
+      "type": "rating",
+      "question": "《大话西游之大圣娶亲》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      }
+    },
+    {
+      "movie_id": "1292213",
+      "title": "大话西游之大圣娶亲",
+      "rank": 21,
+      "qid": "F009",
+      "type": "rank",
+      "question": "《大话西游之大圣娶亲》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 21,
+        "display": "第 21 名"
+      }
+    },
+    {
+      "movie_id": "5912992",
+      "title": "熔炉",
+      "rank": 22,
+      "qid": "F010",
+      "type": "director",
+      "question": "《熔炉》的导演是谁？",
+      "expected": {
+        "value": [
+          "黄东赫 Dong-hyuk Hwang"
+        ],
+        "display": "黄东赫 Dong-hyuk Hwang"
+      }
+    },
+    {
+      "movie_id": "5912992",
+      "title": "熔炉",
+      "rank": 22,
+      "qid": "F011",
+      "type": "rating",
+      "question": "《熔炉》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.3,
+        "display": "9.3"
+      }
+    },
+    {
+      "movie_id": "5912992",
+      "title": "熔炉",
+      "rank": 22,
+      "qid": "F012",
+      "type": "rank",
+      "question": "《熔炉》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 22,
+        "display": "第 22 名"
+      }
+    },
+    {
+      "movie_id": "1295038",
+      "title": "哈利·波特与魔法石",
+      "rank": 25,
+      "qid": "F013",
+      "type": "director",
+      "question": "《哈利·波特与魔法石》的导演是谁？",
+      "expected": {
+        "value": [
+          "Chris Columbus"
+        ],
+        "display": "Chris Columbus"
+      }
+    },
+    {
+      "movie_id": "1295038",
+      "title": "哈利·波特与魔法石",
+      "rank": 25,
+      "qid": "F014",
+      "type": "rating",
+      "question": "《哈利·波特与魔法石》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      }
+    },
+    {
+      "movie_id": "1295038",
+      "title": "哈利·波特与魔法石",
+      "rank": 25,
+      "qid": "F015",
+      "type": "rank",
+      "question": "《哈利·波特与魔法石》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 25,
+        "display": "第 25 名"
+      }
+    },
+    {
+      "movie_id": "1291560",
+      "title": "龙猫",
+      "rank": 28,
+      "qid": "F016",
+      "type": "director",
+      "question": "《龙猫》的导演是谁？",
+      "expected": {
+        "value": [
+          "宫崎骏 Hayao Miyazaki"
+        ],
+        "display": "宫崎骏 Hayao Miyazaki"
+      }
+    },
+    {
+      "movie_id": "1291560",
+      "title": "龙猫",
+      "rank": 28,
+      "qid": "F017",
+      "type": "rating",
+      "question": "《龙猫》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      }
+    },
+    {
+      "movie_id": "1291560",
+      "title": "龙猫",
+      "rank": 28,
+      "qid": "F018",
+      "type": "rank",
+      "question": "《龙猫》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 28,
+        "display": "第 28 名"
+      }
+    },
+    {
+      "movie_id": "1296736",
+      "title": "钢琴家",
+      "rank": 48,
+      "qid": "F019",
+      "type": "director",
+      "question": "《钢琴家》的导演是谁？",
+      "expected": {
+        "value": [
+          "罗曼·波兰斯基 Roman Polanski"
+        ],
+        "display": "罗曼·波兰斯基 Roman Polanski"
+      }
+    },
+    {
+      "movie_id": "1296736",
+      "title": "钢琴家",
+      "rank": 48,
+      "qid": "F020",
+      "type": "rating",
+      "question": "《钢琴家》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.3,
+        "display": "9.3"
+      }
+    },
+    {
+      "movie_id": "1296736",
+      "title": "钢琴家",
+      "rank": 48,
+      "qid": "F021",
+      "type": "rank",
+      "question": "《钢琴家》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 48,
+        "display": "第 48 名"
+      }
+    },
+    {
+      "movie_id": "1298624",
+      "title": "闻香识女人",
+      "rank": 52,
+      "qid": "F022",
+      "type": "director",
+      "question": "《闻香识女人》的导演是谁？",
+      "expected": {
+        "value": [
+          "马丁·布莱斯 Martin Brest"
+        ],
+        "display": "马丁·布莱斯 Martin Brest"
+      }
+    },
+    {
+      "movie_id": "1298624",
+      "title": "闻香识女人",
+      "rank": 52,
+      "qid": "F023",
+      "type": "rating",
+      "question": "《闻香识女人》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.1,
+        "display": "9.1"
+      }
+    },
+    {
+      "movie_id": "1298624",
+      "title": "闻香识女人",
+      "rank": 52,
+      "qid": "F024",
+      "type": "rank",
+      "question": "《闻香识女人》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 52,
+        "display": "第 52 名"
+      }
+    },
+    {
+      "movie_id": "1301753",
+      "title": "狮子王",
+      "rank": 58,
+      "qid": "F025",
+      "type": "director",
+      "question": "《狮子王》的导演是谁？",
+      "expected": {
+        "value": [
+          "Roger Allers",
+          "罗伯·明可夫 Rob Minkoff"
+        ],
+        "display": "Roger Allers、罗伯·明可夫 Rob Minkoff"
+      }
+    },
+    {
+      "movie_id": "1301753",
+      "title": "狮子王",
+      "rank": 58,
+      "qid": "F026",
+      "type": "rating",
+      "question": "《狮子王》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.1,
+        "display": "9.1"
+      }
+    },
+    {
+      "movie_id": "1301753",
+      "title": "狮子王",
+      "rank": 58,
+      "qid": "F027",
+      "type": "rank",
+      "question": "《狮子王》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 58,
+        "display": "第 58 名"
+      }
+    },
+    {
+      "movie_id": "1293350",
+      "title": "两杆大烟枪",
+      "rank": 68,
+      "qid": "F028",
+      "type": "director",
+      "question": "《两杆大烟枪》的导演是谁？",
+      "expected": {
+        "value": [
+          "盖·里奇 Guy Ritchie"
+        ],
+        "display": "盖·里奇 Guy Ritchie"
+      }
+    },
+    {
+      "movie_id": "1293350",
+      "title": "两杆大烟枪",
+      "rank": 68,
+      "qid": "F029",
+      "type": "rating",
+      "question": "《两杆大烟枪》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.1,
+        "display": "9.1"
+      }
+    },
+    {
+      "movie_id": "1293350",
+      "title": "两杆大烟枪",
+      "rank": 68,
+      "qid": "F030",
+      "type": "rank",
+      "question": "《两杆大烟枪》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 68,
+        "display": "第 68 名"
+      }
+    },
+    {
+      "movie_id": "1293544",
+      "title": "沉默的羔羊",
+      "rank": 77,
+      "qid": "F031",
+      "type": "director",
+      "question": "《沉默的羔羊》的导演是谁？",
+      "expected": {
+        "value": [
+          "乔纳森·戴米 Jonathan Demme"
+        ],
+        "display": "乔纳森·戴米 Jonathan Demme"
+      }
+    },
+    {
+      "movie_id": "1293544",
+      "title": "沉默的羔羊",
+      "rank": 77,
+      "qid": "F032",
+      "type": "rating",
+      "question": "《沉默的羔羊》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1293544",
+      "title": "沉默的羔羊",
+      "rank": 77,
+      "qid": "F033",
+      "type": "rank",
+      "question": "《沉默的羔羊》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 77,
+        "display": "第 77 名"
+      }
+    },
+    {
+      "movie_id": "1292656",
+      "title": "心灵捕手",
+      "rank": 84,
+      "qid": "F034",
+      "type": "director",
+      "question": "《心灵捕手》的导演是谁？",
+      "expected": {
+        "value": [
+          "格斯·范·桑特 Gus Van Sant"
+        ],
+        "display": "格斯·范·桑特 Gus Van Sant"
+      }
+    },
+    {
+      "movie_id": "1292656",
+      "title": "心灵捕手",
+      "rank": 84,
+      "qid": "F035",
+      "type": "rating",
+      "question": "《心灵捕手》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.0,
+        "display": "9.0"
+      }
+    },
+    {
+      "movie_id": "1292656",
+      "title": "心灵捕手",
+      "rank": 84,
+      "qid": "F036",
+      "type": "rank",
+      "question": "《心灵捕手》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 84,
+        "display": "第 84 名"
+      }
+    },
+    {
+      "movie_id": "1291832",
+      "title": "低俗小说",
+      "rank": 86,
+      "qid": "F037",
+      "type": "director",
+      "question": "《低俗小说》的导演是谁？",
+      "expected": {
+        "value": [
+          "昆汀·塔伦蒂诺 Quentin Tarantino"
+        ],
+        "display": "昆汀·塔伦蒂诺 Quentin Tarantino"
+      }
+    },
+    {
+      "movie_id": "1291832",
+      "title": "低俗小说",
+      "rank": 86,
+      "qid": "F038",
+      "type": "rating",
+      "question": "《低俗小说》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1291832",
+      "title": "低俗小说",
+      "rank": 86,
+      "qid": "F039",
+      "type": "rank",
+      "question": "《低俗小说》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 86,
+        "display": "第 86 名"
+      }
+    },
+    {
+      "movie_id": "3442220",
+      "title": "海豚湾",
+      "rank": 96,
+      "qid": "F040",
+      "type": "director",
+      "question": "《海豚湾》的导演是谁？",
+      "expected": {
+        "value": [
+          "路易·西霍尤斯 Louie Psihoyos"
+        ],
+        "display": "路易·西霍尤斯 Louie Psihoyos"
+      }
+    },
+    {
+      "movie_id": "3442220",
+      "title": "海豚湾",
+      "rank": 96,
+      "qid": "F041",
+      "type": "rating",
+      "question": "《海豚湾》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.3,
+        "display": "9.3"
+      }
+    },
+    {
+      "movie_id": "3442220",
+      "title": "海豚湾",
+      "rank": 96,
+      "qid": "F042",
+      "type": "rank",
+      "question": "《海豚湾》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 96,
+        "display": "第 96 名"
+      }
+    },
+    {
+      "movie_id": "1865703",
+      "title": "红辣椒",
+      "rank": 99,
+      "qid": "F043",
+      "type": "director",
+      "question": "《红辣椒》的导演是谁？",
+      "expected": {
+        "value": [
+          "今敏 Satoshi Kon"
+        ],
+        "display": "今敏 Satoshi Kon"
+      }
+    },
+    {
+      "movie_id": "1865703",
+      "title": "红辣椒",
+      "rank": 99,
+      "qid": "F044",
+      "type": "rating",
+      "question": "《红辣椒》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.0,
+        "display": "9.0"
+      }
+    },
+    {
+      "movie_id": "1865703",
+      "title": "红辣椒",
+      "rank": 99,
+      "qid": "F045",
+      "type": "rank",
+      "question": "《红辣椒》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 99,
+        "display": "第 99 名"
+      }
+    },
+    {
+      "movie_id": "6985810",
+      "title": "狩猎",
+      "rank": 101,
+      "qid": "F046",
+      "type": "director",
+      "question": "《狩猎》的导演是谁？",
+      "expected": {
+        "value": [
+          "托马斯·温特伯格 Thomas Vinterberg"
+        ],
+        "display": "托马斯·温特伯格 Thomas Vinterberg"
+      }
+    },
+    {
+      "movie_id": "6985810",
+      "title": "狩猎",
+      "rank": 101,
+      "qid": "F047",
+      "type": "rating",
+      "question": "《狩猎》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.1,
+        "display": "9.1"
+      }
+    },
+    {
+      "movie_id": "6985810",
+      "title": "狩猎",
+      "rank": 101,
+      "qid": "F048",
+      "type": "rank",
+      "question": "《狩猎》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 101,
+        "display": "第 101 名"
+      }
+    },
+    {
+      "movie_id": "1297359",
+      "title": "幽灵公主",
+      "rank": 103,
+      "qid": "F049",
+      "type": "director",
+      "question": "《幽灵公主》的导演是谁？",
+      "expected": {
+        "value": [
+          "宫崎骏 Hayao Miyazaki"
+        ],
+        "display": "宫崎骏 Hayao Miyazaki"
+      }
+    },
+    {
+      "movie_id": "1297359",
+      "title": "幽灵公主",
+      "rank": 103,
+      "qid": "F050",
+      "type": "rating",
+      "question": "《幽灵公主》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1297359",
+      "title": "幽灵公主",
+      "rank": 103,
+      "qid": "F051",
+      "type": "rank",
+      "question": "《幽灵公主》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 103,
+        "display": "第 103 名"
+      }
+    },
+    {
+      "movie_id": "1305164",
+      "title": "甜蜜蜜",
+      "rank": 104,
+      "qid": "F052",
+      "type": "director",
+      "question": "《甜蜜蜜》的导演是谁？",
+      "expected": {
+        "value": [
+          "陈可辛 Peter Chan"
+        ],
+        "display": "陈可辛 Peter Chan"
+      }
+    },
+    {
+      "movie_id": "1305164",
+      "title": "甜蜜蜜",
+      "rank": 104,
+      "qid": "F053",
+      "type": "rating",
+      "question": "《甜蜜蜜》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1305164",
+      "title": "甜蜜蜜",
+      "rank": 104,
+      "qid": "F054",
+      "type": "rank",
+      "question": "《甜蜜蜜》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 104,
+        "display": "第 104 名"
+      }
+    },
+    {
+      "movie_id": "1297630",
+      "title": "第六感",
+      "rank": 109,
+      "qid": "F055",
+      "type": "director",
+      "question": "《第六感》的导演是谁？",
+      "expected": {
+        "value": [
+          "M·奈特·沙马兰 M. Night Shyamalan"
+        ],
+        "display": "M·奈特·沙马兰 M. Night Shyamalan"
+      }
+    },
+    {
+      "movie_id": "1297630",
+      "title": "第六感",
+      "rank": 109,
+      "qid": "F056",
+      "type": "rating",
+      "question": "《第六感》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1297630",
+      "title": "第六感",
+      "rank": 109,
+      "qid": "F057",
+      "type": "rank",
+      "question": "《第六感》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 109,
+        "display": "第 109 名"
+      }
+    },
+    {
+      "movie_id": "1291990",
+      "title": "爱在日落黄昏时",
+      "rank": 111,
+      "qid": "F058",
+      "type": "director",
+      "question": "《爱在日落黄昏时》的导演是谁？",
+      "expected": {
+        "value": [
+          "理查德·林克莱特 Richard Linklater"
+        ],
+        "display": "理查德·林克莱特 Richard Linklater"
+      }
+    },
+    {
+      "movie_id": "1291990",
+      "title": "爱在日落黄昏时",
+      "rank": 111,
+      "qid": "F059",
+      "type": "rating",
+      "question": "《爱在日落黄昏时》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1291990",
+      "title": "爱在日落黄昏时",
+      "rank": 111,
+      "qid": "F060",
+      "type": "rank",
+      "question": "《爱在日落黄昏时》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 111,
+        "display": "第 111 名"
+      }
+    },
+    {
+      "movie_id": "1787291",
+      "title": "被嫌弃的松子的一生",
+      "rank": 116,
+      "qid": "F061",
+      "type": "director",
+      "question": "《被嫌弃的松子的一生》的导演是谁？",
+      "expected": {
+        "value": [
+          "中岛哲也 Tetsuya Nakashima"
+        ],
+        "display": "中岛哲也 Tetsuya Nakashima"
+      }
+    },
+    {
+      "movie_id": "1787291",
+      "title": "被嫌弃的松子的一生",
+      "rank": 116,
+      "qid": "F062",
+      "type": "rating",
+      "question": "《被嫌弃的松子的一生》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1787291",
+      "title": "被嫌弃的松子的一生",
+      "rank": 116,
+      "qid": "F063",
+      "type": "rank",
+      "question": "《被嫌弃的松子的一生》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 116,
+        "display": "第 116 名"
+      }
+    },
+    {
+      "movie_id": "2149806",
+      "title": "入殓师",
+      "rank": 120,
+      "qid": "F064",
+      "type": "director",
+      "question": "《入殓师》的导演是谁？",
+      "expected": {
+        "value": [
+          "泷田洋二郎 Yôjirô Takita"
+        ],
+        "display": "泷田洋二郎 Yôjirô Takita"
+      }
+    },
+    {
+      "movie_id": "2149806",
+      "title": "入殓师",
+      "rank": 120,
+      "qid": "F065",
+      "type": "rating",
+      "question": "《入殓师》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "2149806",
+      "title": "入殓师",
+      "rank": 120,
+      "qid": "F066",
+      "type": "rank",
+      "question": "《入殓师》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 120,
+        "display": "第 120 名"
+      }
+    },
+    {
+      "movie_id": "1418200",
+      "title": "傲慢与偏见",
+      "rank": 126,
+      "qid": "F067",
+      "type": "director",
+      "question": "《傲慢与偏见》的导演是谁？",
+      "expected": {
+        "value": [
+          "乔·怀特 Joe Wright"
+        ],
+        "display": "乔·怀特 Joe Wright"
+      }
+    },
+    {
+      "movie_id": "1418200",
+      "title": "傲慢与偏见",
+      "rank": 126,
+      "qid": "F068",
+      "type": "rating",
+      "question": "《傲慢与偏见》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1418200",
+      "title": "傲慢与偏见",
+      "rank": 126,
+      "qid": "F069",
+      "type": "rank",
+      "question": "《傲慢与偏见》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 126,
+        "display": "第 126 名"
+      }
+    },
+    {
+      "movie_id": "10437779",
+      "title": "新世界",
+      "rank": 128,
+      "qid": "F070",
+      "type": "director",
+      "question": "《新世界》的导演是谁？",
+      "expected": {
+        "value": [
+          "朴勋政 Hoon-jung Park"
+        ],
+        "display": "朴勋政 Hoon-jung Park"
+      }
+    },
+    {
+      "movie_id": "10437779",
+      "title": "新世界",
+      "rank": 128,
+      "qid": "F071",
+      "type": "rating",
+      "question": "《新世界》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "10437779",
+      "title": "新世界",
+      "rank": 128,
+      "qid": "F072",
+      "type": "rank",
+      "question": "《新世界》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 128,
+        "display": "第 128 名"
+      }
+    },
+    {
+      "movie_id": "1307315",
+      "title": "哪吒闹海",
+      "rank": 141,
+      "qid": "F073",
+      "type": "director",
+      "question": "《哪吒闹海》的导演是谁？",
+      "expected": {
+        "value": [
+          "王树忱 Shuchen Wang",
+          "严定宪 Dingxian Yan"
+        ],
+        "display": "王树忱 Shuchen Wang、严定宪 Dingxian Yan"
+      }
+    },
+    {
+      "movie_id": "1307315",
+      "title": "哪吒闹海",
+      "rank": 141,
+      "qid": "F074",
+      "type": "rating",
+      "question": "《哪吒闹海》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      }
+    },
+    {
+      "movie_id": "1307315",
+      "title": "哪吒闹海",
+      "rank": 141,
+      "qid": "F075",
+      "type": "rank",
+      "question": "《哪吒闹海》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 141,
+        "display": "第 141 名"
+      }
+    },
+    {
+      "movie_id": "1291875",
+      "title": "阳光灿烂的日子",
+      "rank": 142,
+      "qid": "F076",
+      "type": "director",
+      "question": "《阳光灿烂的日子》的导演是谁？",
+      "expected": {
+        "value": [
+          "姜文 Wen Jiang"
+        ],
+        "display": "姜文 Wen Jiang"
+      }
+    },
+    {
+      "movie_id": "1291875",
+      "title": "阳光灿烂的日子",
+      "rank": 142,
+      "qid": "F077",
+      "type": "rating",
+      "question": "《阳光灿烂的日子》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1291875",
+      "title": "阳光灿烂的日子",
+      "rank": 142,
+      "qid": "F078",
+      "type": "rank",
+      "question": "《阳光灿烂的日子》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 142,
+        "display": "第 142 名"
+      }
+    },
+    {
+      "movie_id": "1292274",
+      "title": "幸福终点站",
+      "rank": 145,
+      "qid": "F079",
+      "type": "director",
+      "question": "《幸福终点站》的导演是谁？",
+      "expected": {
+        "value": [
+          "史蒂文·斯皮尔伯格 Steven Spielberg"
+        ],
+        "display": "史蒂文·斯皮尔伯格 Steven Spielberg"
+      }
+    },
+    {
+      "movie_id": "1292274",
+      "title": "幸福终点站",
+      "rank": 145,
+      "qid": "F080",
+      "type": "rating",
+      "question": "《幸福终点站》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1292274",
+      "title": "幸福终点站",
+      "rank": 145,
+      "qid": "F081",
+      "type": "rank",
+      "question": "《幸福终点站》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 145,
+        "display": "第 145 名"
+      }
+    },
+    {
+      "movie_id": "4917726",
+      "title": "阳光姐妹淘",
+      "rank": 168,
+      "qid": "F082",
+      "type": "director",
+      "question": "《阳光姐妹淘》的导演是谁？",
+      "expected": {
+        "value": [
+          "姜炯哲 Hyeong-Cheol Kang"
+        ],
+        "display": "姜炯哲 Hyeong-Cheol Kang"
+      }
+    },
+    {
+      "movie_id": "4917726",
+      "title": "阳光姐妹淘",
+      "rank": 168,
+      "qid": "F083",
+      "type": "rating",
+      "question": "《阳光姐妹淘》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "4917726",
+      "title": "阳光姐妹淘",
+      "rank": 168,
+      "qid": "F084",
+      "type": "rank",
+      "question": "《阳光姐妹淘》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 168,
+        "display": "第 168 名"
+      }
+    },
+    {
+      "movie_id": "27119724",
+      "title": "小丑",
+      "rank": 172,
+      "qid": "F085",
+      "type": "director",
+      "question": "《小丑》的导演是谁？",
+      "expected": {
+        "value": [
+          "托德·菲利普斯 Todd Phillips"
+        ],
+        "display": "托德·菲利普斯 Todd Phillips"
+      }
+    },
+    {
+      "movie_id": "27119724",
+      "title": "小丑",
+      "rank": 172,
+      "qid": "F086",
+      "type": "rating",
+      "question": "《小丑》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "27119724",
+      "title": "小丑",
+      "rank": 172,
+      "qid": "F087",
+      "type": "rank",
+      "question": "《小丑》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 172,
+        "display": "第 172 名"
+      }
+    },
+    {
+      "movie_id": "1793929",
+      "title": "达拉斯买家俱乐部",
+      "rank": 176,
+      "qid": "F088",
+      "type": "director",
+      "question": "《达拉斯买家俱乐部》的导演是谁？",
+      "expected": {
+        "value": [
+          "让-马克·瓦雷 Jean-Marc Vallée"
+        ],
+        "display": "让-马克·瓦雷 Jean-Marc Vallée"
+      }
+    },
+    {
+      "movie_id": "1793929",
+      "title": "达拉斯买家俱乐部",
+      "rank": 176,
+      "qid": "F089",
+      "type": "rating",
+      "question": "《达拉斯买家俱乐部》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1793929",
+      "title": "达拉斯买家俱乐部",
+      "rank": 176,
+      "qid": "F090",
+      "type": "rank",
+      "question": "《达拉斯买家俱乐部》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 176,
+        "display": "第 176 名"
+      }
+    },
+    {
+      "movie_id": "1907966",
+      "title": "疯狂原始人",
+      "rank": 177,
+      "qid": "F091",
+      "type": "director",
+      "question": "《疯狂原始人》的导演是谁？",
+      "expected": {
+        "value": [
+          "科克·德·米科 Kirk De Micco",
+          "克里斯·桑德斯 Chris Sanders"
+        ],
+        "display": "科克·德·米科 Kirk De Micco、克里斯·桑德斯 Chris Sanders"
+      }
+    },
+    {
+      "movie_id": "1907966",
+      "title": "疯狂原始人",
+      "rank": 177,
+      "qid": "F092",
+      "type": "rating",
+      "question": "《疯狂原始人》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1907966",
+      "title": "疯狂原始人",
+      "rank": 177,
+      "qid": "F093",
+      "type": "rank",
+      "question": "《疯狂原始人》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 177,
+        "display": "第 177 名"
+      }
+    },
+    {
+      "movie_id": "1293460",
+      "title": "雨中曲",
+      "rank": 180,
+      "qid": "F094",
+      "type": "director",
+      "question": "《雨中曲》的导演是谁？",
+      "expected": {
+        "value": [
+          "斯坦利·多南 Stanley Donen",
+          "吉恩·凯利 Gene Kelly"
+        ],
+        "display": "斯坦利·多南 Stanley Donen、吉恩·凯利 Gene Kelly"
+      }
+    },
+    {
+      "movie_id": "1293460",
+      "title": "雨中曲",
+      "rank": 180,
+      "qid": "F095",
+      "type": "rating",
+      "question": "《雨中曲》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.1,
+        "display": "9.1"
+      }
+    },
+    {
+      "movie_id": "1293460",
+      "title": "雨中曲",
+      "rank": 180,
+      "qid": "F096",
+      "type": "rank",
+      "question": "《雨中曲》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 180,
+        "display": "第 180 名"
+      }
+    },
+    {
+      "movie_id": "1310177",
+      "title": "东京教父",
+      "rank": 196,
+      "qid": "F097",
+      "type": "director",
+      "question": "《东京教父》的导演是谁？",
+      "expected": {
+        "value": [
+          "今敏 Satoshi Kon"
+        ],
+        "display": "今敏 Satoshi Kon"
+      }
+    },
+    {
+      "movie_id": "1310177",
+      "title": "东京教父",
+      "rank": 196,
+      "qid": "F098",
+      "type": "rating",
+      "question": "《东京教父》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.0,
+        "display": "9.0"
+      }
+    },
+    {
+      "movie_id": "1310177",
+      "title": "东京教父",
+      "rank": 196,
+      "qid": "F099",
+      "type": "rank",
+      "question": "《东京教父》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 196,
+        "display": "第 196 名"
+      }
+    },
+    {
+      "movie_id": "1291822",
+      "title": "卢旺达饭店",
+      "rank": 198,
+      "qid": "F100",
+      "type": "director",
+      "question": "《卢旺达饭店》的导演是谁？",
+      "expected": {
+        "value": [
+          "特瑞·乔治 Terry George"
+        ],
+        "display": "特瑞·乔治 Terry George"
+      }
+    },
+    {
+      "movie_id": "1291822",
+      "title": "卢旺达饭店",
+      "rank": 198,
+      "qid": "F101",
+      "type": "rating",
+      "question": "《卢旺达饭店》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1291822",
+      "title": "卢旺达饭店",
+      "rank": 198,
+      "qid": "F102",
+      "type": "rank",
+      "question": "《卢旺达饭店》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 198,
+        "display": "第 198 名"
+      }
+    },
+    {
+      "movie_id": "1959195",
+      "title": "忠犬八公物语",
+      "rank": 199,
+      "qid": "F103",
+      "type": "director",
+      "question": "《忠犬八公物语》的导演是谁？",
+      "expected": {
+        "value": [
+          "神山征二郎 Seijirô Kôyama"
+        ],
+        "display": "神山征二郎 Seijirô Kôyama"
+      }
+    },
+    {
+      "movie_id": "1959195",
+      "title": "忠犬八公物语",
+      "rank": 199,
+      "qid": "F104",
+      "type": "rating",
+      "question": "《忠犬八公物语》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      }
+    },
+    {
+      "movie_id": "1959195",
+      "title": "忠犬八公物语",
+      "rank": 199,
+      "qid": "F105",
+      "type": "rank",
+      "question": "《忠犬八公物语》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 199,
+        "display": "第 199 名"
+      }
+    },
+    {
+      "movie_id": "25934014",
+      "title": "爱乐之城",
+      "rank": 202,
+      "qid": "F106",
+      "type": "director",
+      "question": "《爱乐之城》的导演是谁？",
+      "expected": {
+        "value": [
+          "达米恩·查泽雷 Damien Chazelle"
+        ],
+        "display": "达米恩·查泽雷 Damien Chazelle"
+      }
+    },
+    {
+      "movie_id": "25934014",
+      "title": "爱乐之城",
+      "rank": 202,
+      "qid": "F107",
+      "type": "rating",
+      "question": "《爱乐之城》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.4,
+        "display": "8.4"
+      }
+    },
+    {
+      "movie_id": "25934014",
+      "title": "爱乐之城",
+      "rank": 202,
+      "qid": "F108",
+      "type": "rank",
+      "question": "《爱乐之城》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 202,
+        "display": "第 202 名"
+      }
+    },
+    {
+      "movie_id": "1308857",
+      "title": "可可西里",
+      "rank": 209,
+      "qid": "F109",
+      "type": "director",
+      "question": "《可可西里》的导演是谁？",
+      "expected": {
+        "value": [
+          "陆川 Chuan Lu"
+        ],
+        "display": "陆川 Chuan Lu"
+      }
+    },
+    {
+      "movie_id": "1308857",
+      "title": "可可西里",
+      "rank": 209,
+      "qid": "F110",
+      "type": "rating",
+      "question": "《可可西里》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.9,
+        "display": "8.9"
+      }
+    },
+    {
+      "movie_id": "1308857",
+      "title": "可可西里",
+      "rank": 209,
+      "qid": "F111",
+      "type": "rank",
+      "question": "《可可西里》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 209,
+        "display": "第 209 名"
+      }
+    },
+    {
+      "movie_id": "1303394",
+      "title": "青蛇",
+      "rank": 219,
+      "qid": "F112",
+      "type": "director",
+      "question": "《青蛇》的导演是谁？",
+      "expected": {
+        "value": [
+          "徐克 Hark Tsui"
+        ],
+        "display": "徐克 Hark Tsui"
+      }
+    },
+    {
+      "movie_id": "1303394",
+      "title": "青蛇",
+      "rank": 219,
+      "qid": "F113",
+      "type": "rating",
+      "question": "《青蛇》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.6,
+        "display": "8.6"
+      }
+    },
+    {
+      "movie_id": "1303394",
+      "title": "青蛇",
+      "rank": 219,
+      "qid": "F114",
+      "type": "rank",
+      "question": "《青蛇》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 219,
+        "display": "第 219 名"
+      }
+    },
+    {
+      "movie_id": "1292328",
+      "title": "东邪西毒",
+      "rank": 220,
+      "qid": "F115",
+      "type": "director",
+      "question": "《东邪西毒》的导演是谁？",
+      "expected": {
+        "value": [
+          "王家卫 Kar Wai Wong"
+        ],
+        "display": "王家卫 Kar Wai Wong"
+      }
+    },
+    {
+      "movie_id": "1292328",
+      "title": "东邪西毒",
+      "rank": 220,
+      "qid": "F116",
+      "type": "rating",
+      "question": "《东邪西毒》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.6,
+        "display": "8.6"
+      }
+    },
+    {
+      "movie_id": "1292328",
+      "title": "东邪西毒",
+      "rank": 220,
+      "qid": "F117",
+      "type": "rank",
+      "question": "《东邪西毒》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 220,
+        "display": "第 220 名"
+      }
+    },
+    {
+      "movie_id": "1978709",
+      "title": "黑天鹅",
+      "rank": 221,
+      "qid": "F118",
+      "type": "director",
+      "question": "《黑天鹅》的导演是谁？",
+      "expected": {
+        "value": [
+          "达伦·阿罗诺夫斯基 Darren Aronofsky"
+        ],
+        "display": "达伦·阿罗诺夫斯基 Darren Aronofsky"
+      }
+    },
+    {
+      "movie_id": "1978709",
+      "title": "黑天鹅",
+      "rank": 221,
+      "qid": "F119",
+      "type": "rating",
+      "question": "《黑天鹅》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.6,
+        "display": "8.6"
+      }
+    },
+    {
+      "movie_id": "1978709",
+      "title": "黑天鹅",
+      "rank": 221,
+      "qid": "F120",
+      "type": "rank",
+      "question": "《黑天鹅》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 221,
+        "display": "第 221 名"
+      }
+    },
+    {
+      "movie_id": "1457217",
+      "title": "哈利·波特与凤凰社",
+      "rank": 228,
+      "qid": "F121",
+      "type": "director",
+      "question": "《哈利·波特与凤凰社》的导演是谁？",
+      "expected": {
+        "value": [
+          "大卫·叶茨 David Yates"
+        ],
+        "display": "大卫·叶茨 David Yates"
+      }
+    },
+    {
+      "movie_id": "1457217",
+      "title": "哈利·波特与凤凰社",
+      "rank": 228,
+      "qid": "F122",
+      "type": "rating",
+      "question": "《哈利·波特与凤凰社》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.6,
+        "display": "8.6"
+      }
+    },
+    {
+      "movie_id": "1457217",
+      "title": "哈利·波特与凤凰社",
+      "rank": 228,
+      "qid": "F123",
+      "type": "rank",
+      "question": "《哈利·波特与凤凰社》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 228,
+        "display": "第 228 名"
+      }
+    },
+    {
+      "movie_id": "1291870",
+      "title": "雨人",
+      "rank": 230,
+      "qid": "F124",
+      "type": "director",
+      "question": "《雨人》的导演是谁？",
+      "expected": {
+        "value": [
+          "巴瑞·莱文森 Barry Levinson"
+        ],
+        "display": "巴瑞·莱文森 Barry Levinson"
+      }
+    },
+    {
+      "movie_id": "1291870",
+      "title": "雨人",
+      "rank": 230,
+      "qid": "F125",
+      "type": "rating",
+      "question": "《雨人》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1291870",
+      "title": "雨人",
+      "rank": 230,
+      "qid": "F126",
+      "type": "rank",
+      "question": "《雨人》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 230,
+        "display": "第 230 名"
+      }
+    },
+    {
+      "movie_id": "1291879",
+      "title": "罗生门",
+      "rank": 232,
+      "qid": "F127",
+      "type": "director",
+      "question": "《罗生门》的导演是谁？",
+      "expected": {
+        "value": [
+          "黑泽明 Akira Kurosawa"
+        ],
+        "display": "黑泽明 Akira Kurosawa"
+      }
+    },
+    {
+      "movie_id": "1291879",
+      "title": "罗生门",
+      "rank": 232,
+      "qid": "F128",
+      "type": "rating",
+      "question": "《罗生门》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1291879",
+      "title": "罗生门",
+      "rank": 232,
+      "qid": "F129",
+      "type": "rank",
+      "question": "《罗生门》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 232,
+        "display": "第 232 名"
+      }
+    },
+    {
+      "movie_id": "25864085",
+      "title": "火星救援",
+      "rank": 233,
+      "qid": "F130",
+      "type": "director",
+      "question": "《火星救援》的导演是谁？",
+      "expected": {
+        "value": [
+          "雷德利·斯科特 Ridley Scott"
+        ],
+        "display": "雷德利·斯科特 Ridley Scott"
+      }
+    },
+    {
+      "movie_id": "25864085",
+      "title": "火星救援",
+      "rank": 233,
+      "qid": "F131",
+      "type": "rating",
+      "question": "《火星救援》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.5,
+        "display": "8.5"
+      }
+    },
+    {
+      "movie_id": "25864085",
+      "title": "火星救援",
+      "rank": 233,
+      "qid": "F132",
+      "type": "rank",
+      "question": "《火星救援》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 233,
+        "display": "第 233 名"
+      }
+    },
+    {
+      "movie_id": "1304141",
+      "title": "黑客帝国2：重装上阵",
+      "rank": 236,
+      "qid": "F133",
+      "type": "director",
+      "question": "《黑客帝国2：重装上阵》的导演是谁？",
+      "expected": {
+        "value": [
+          "拉娜·沃卓斯基 Lana Wachowski",
+          "莉莉·沃卓斯基 Lilly Wachowski"
+        ],
+        "display": "拉娜·沃卓斯基 Lana Wachowski、莉莉·沃卓斯基 Lilly Wachowski"
+      }
+    },
+    {
+      "movie_id": "1304141",
+      "title": "黑客帝国2：重装上阵",
+      "rank": 236,
+      "qid": "F134",
+      "type": "rating",
+      "question": "《黑客帝国2：重装上阵》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1304141",
+      "title": "黑客帝国2：重装上阵",
+      "rank": 236,
+      "qid": "F135",
+      "type": "rank",
+      "question": "《黑客帝国2：重装上阵》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 236,
+        "display": "第 236 名"
+      }
+    },
+    {
+      "movie_id": "2222996",
+      "title": "步履不停",
+      "rank": 239,
+      "qid": "F136",
+      "type": "director",
+      "question": "《步履不停》的导演是谁？",
+      "expected": {
+        "value": [
+          "是枝裕和 Hirokazu Koreeda"
+        ],
+        "display": "是枝裕和 Hirokazu Koreeda"
+      }
+    },
+    {
+      "movie_id": "2222996",
+      "title": "步履不停",
+      "rank": 239,
+      "qid": "F137",
+      "type": "rating",
+      "question": "《步履不停》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "2222996",
+      "title": "步履不停",
+      "rank": 239,
+      "qid": "F138",
+      "type": "rank",
+      "question": "《步履不停》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 239,
+        "display": "第 239 名"
+      }
+    },
+    {
+      "movie_id": "1308767",
+      "title": "谍影重重2",
+      "rank": 240,
+      "qid": "F139",
+      "type": "director",
+      "question": "《谍影重重2》的导演是谁？",
+      "expected": {
+        "value": [
+          "保罗·格林格拉斯 Paul Greengrass"
+        ],
+        "display": "保罗·格林格拉斯 Paul Greengrass"
+      }
+    },
+    {
+      "movie_id": "1308767",
+      "title": "谍影重重2",
+      "rank": 240,
+      "qid": "F140",
+      "type": "rating",
+      "question": "《谍影重重2》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1308767",
+      "title": "谍影重重2",
+      "rank": 240,
+      "qid": "F141",
+      "type": "rank",
+      "question": "《谍影重重2》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 240,
+        "display": "第 240 名"
+      }
+    },
+    {
+      "movie_id": "1419936",
+      "title": "战争之王",
+      "rank": 243,
+      "qid": "F142",
+      "type": "director",
+      "question": "《战争之王》的导演是谁？",
+      "expected": {
+        "value": [
+          "安德鲁·尼科尔 Andrew Niccol"
+        ],
+        "display": "安德鲁·尼科尔 Andrew Niccol"
+      }
+    },
+    {
+      "movie_id": "1419936",
+      "title": "战争之王",
+      "rank": 243,
+      "qid": "F143",
+      "type": "rating",
+      "question": "《战争之王》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1419936",
+      "title": "战争之王",
+      "rank": 243,
+      "qid": "F144",
+      "type": "rank",
+      "question": "《战争之王》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 243,
+        "display": "第 243 名"
+      }
+    },
+    {
+      "movie_id": "1428175",
+      "title": "血钻",
+      "rank": 246,
+      "qid": "F145",
+      "type": "director",
+      "question": "《血钻》的导演是谁？",
+      "expected": {
+        "value": [
+          "爱德华·兹威克 Edward Zwick"
+        ],
+        "display": "爱德华·兹威克 Edward Zwick"
+      }
+    },
+    {
+      "movie_id": "1428175",
+      "title": "血钻",
+      "rank": 246,
+      "qid": "F146",
+      "type": "rating",
+      "question": "《血钻》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.7,
+        "display": "8.7"
+      }
+    },
+    {
+      "movie_id": "1428175",
+      "title": "血钻",
+      "rank": 246,
+      "qid": "F147",
+      "type": "rank",
+      "question": "《血钻》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 246,
+        "display": "第 246 名"
+      }
+    },
+    {
+      "movie_id": "1293964",
+      "title": "魂断蓝桥",
+      "rank": 249,
+      "qid": "F148",
+      "type": "director",
+      "question": "《魂断蓝桥》的导演是谁？",
+      "expected": {
+        "value": [
+          "茂文·勒鲁瓦 Mervyn LeRoy"
+        ],
+        "display": "茂文·勒鲁瓦 Mervyn LeRoy"
+      }
+    },
+    {
+      "movie_id": "1293964",
+      "title": "魂断蓝桥",
+      "rank": 249,
+      "qid": "F149",
+      "type": "rating",
+      "question": "《魂断蓝桥》的豆瓣评分是多少？",
+      "expected": {
+        "value": 8.8,
+        "display": "8.8"
+      }
+    },
+    {
+      "movie_id": "1293964",
+      "title": "魂断蓝桥",
+      "rank": 249,
+      "qid": "F150",
+      "type": "rank",
+      "question": "《魂断蓝桥》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 249,
+        "display": "第 249 名"
+      }
+    }
+  ]
+}

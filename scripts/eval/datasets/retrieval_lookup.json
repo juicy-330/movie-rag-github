@@ -1,0 +1,2271 @@
+{
+  "meta": {
+    "name": "retrieval_lookup",
+    "generated_by": "scripts/eval/make_datasets.py",
+    "seed": 20261108,
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "construction": "用 250 部电影的片名本身作为查询，答案即该片。片名在数据中唯一（无重复）。该口径存在答案泄漏：知识块文本以《片名》开头，Hit@1 接近 1 属于预期，只能证明“片名可被检索器定位”，不能证明语义泛化能力。",
+    "caveats": [
+      "片名即查询，属于上界口径，不能当作语义检索能力",
+      "250 条全部参与，不作抽样"
+    ],
+    "item_count": 250,
+    "unique_titles": 250
+  },
+  "items": [
+    {
+      "qid": "L0001",
+      "movie_id": "1292052",
+      "title": "肖申克的救赎",
+      "query": "肖申克的救赎",
+      "expected_titles": [
+        "肖申克的救赎"
+      ]
+    },
+    {
+      "qid": "L0002",
+      "movie_id": "1291546",
+      "title": "霸王别姬",
+      "query": "霸王别姬",
+      "expected_titles": [
+        "霸王别姬"
+      ]
+    },
+    {
+      "qid": "L0003",
+      "movie_id": "1292722",
+      "title": "泰坦尼克号",
+      "query": "泰坦尼克号",
+      "expected_titles": [
+        "泰坦尼克号"
+      ]
+    },
+    {
+      "qid": "L0004",
+      "movie_id": "1292720",
+      "title": "阿甘正传",
+      "query": "阿甘正传",
+      "expected_titles": [
+        "阿甘正传"
+      ]
+    },
+    {
+      "qid": "L0005",
+      "movie_id": "1291561",
+      "title": "千与千寻",
+      "query": "千与千寻",
+      "expected_titles": [
+        "千与千寻"
+      ]
+    },
+    {
+      "qid": "L0006",
+      "movie_id": "1889243",
+      "title": "星际穿越",
+      "query": "星际穿越",
+      "expected_titles": [
+        "星际穿越"
+      ]
+    },
+    {
+      "qid": "L0007",
+      "movie_id": "1292063",
+      "title": "美丽人生",
+      "query": "美丽人生",
+      "expected_titles": [
+        "美丽人生"
+      ]
+    },
+    {
+      "qid": "L0008",
+      "movie_id": "1295644",
+      "title": "这个杀手不太冷",
+      "query": "这个杀手不太冷",
+      "expected_titles": [
+        "这个杀手不太冷"
+      ]
+    },
+    {
+      "qid": "L0009",
+      "movie_id": "3541415",
+      "title": "盗梦空间",
+      "query": "盗梦空间",
+      "expected_titles": [
+        "盗梦空间"
+      ]
+    },
+    {
+      "qid": "L0010",
+      "movie_id": "1292064",
+      "title": "楚门的世界",
+      "query": "楚门的世界",
+      "expected_titles": [
+        "楚门的世界"
+      ]
+    },
+    {
+      "qid": "L0011",
+      "movie_id": "1295124",
+      "title": "辛德勒的名单",
+      "query": "辛德勒的名单",
+      "expected_titles": [
+        "辛德勒的名单"
+      ]
+    },
+    {
+      "qid": "L0012",
+      "movie_id": "3011091",
+      "title": "忠犬八公的故事",
+      "query": "忠犬八公的故事",
+      "expected_titles": [
+        "忠犬八公的故事"
+      ]
+    },
+    {
+      "qid": "L0013",
+      "movie_id": "1292001",
+      "title": "海上钢琴师",
+      "query": "海上钢琴师",
+      "expected_titles": [
+        "海上钢琴师"
+      ]
+    },
+    {
+      "qid": "L0014",
+      "movie_id": "25662329",
+      "title": "疯狂动物城",
+      "query": "疯狂动物城",
+      "expected_titles": [
+        "疯狂动物城"
+      ]
+    },
+    {
+      "qid": "L0015",
+      "movie_id": "3793023",
+      "title": "三傻大闹宝莱坞",
+      "query": "三傻大闹宝莱坞",
+      "expected_titles": [
+        "三傻大闹宝莱坞"
+      ]
+    },
+    {
+      "qid": "L0016",
+      "movie_id": "2131459",
+      "title": "机器人总动员",
+      "query": "机器人总动员",
+      "expected_titles": [
+        "机器人总动员"
+      ]
+    },
+    {
+      "qid": "L0017",
+      "movie_id": "1291549",
+      "title": "放牛班的春天",
+      "query": "放牛班的春天",
+      "expected_titles": [
+        "放牛班的春天"
+      ]
+    },
+    {
+      "qid": "L0018",
+      "movie_id": "1307914",
+      "title": "无间道",
+      "query": "无间道",
+      "expected_titles": [
+        "无间道"
+      ]
+    },
+    {
+      "qid": "L0019",
+      "movie_id": "1296141",
+      "title": "控方证人",
+      "query": "控方证人",
+      "expected_titles": [
+        "控方证人"
+      ]
+    },
+    {
+      "qid": "L0020",
+      "movie_id": "20495023",
+      "title": "寻梦环游记",
+      "query": "寻梦环游记",
+      "expected_titles": [
+        "寻梦环游记"
+      ]
+    },
+    {
+      "qid": "L0021",
+      "movie_id": "1292213",
+      "title": "大话西游之大圣娶亲",
+      "query": "大话西游之大圣娶亲",
+      "expected_titles": [
+        "大话西游之大圣娶亲"
+      ]
+    },
+    {
+      "qid": "L0022",
+      "movie_id": "5912992",
+      "title": "熔炉",
+      "query": "熔炉",
+      "expected_titles": [
+        "熔炉"
+      ]
+    },
+    {
+      "qid": "L0023",
+      "movie_id": "6786002",
+      "title": "触不可及",
+      "query": "触不可及",
+      "expected_titles": [
+        "触不可及"
+      ]
+    },
+    {
+      "qid": "L0024",
+      "movie_id": "1291841",
+      "title": "教父",
+      "query": "教父",
+      "expected_titles": [
+        "教父"
+      ]
+    },
+    {
+      "qid": "L0025",
+      "movie_id": "1295038",
+      "title": "哈利·波特与魔法石",
+      "query": "哈利·波特与魔法石",
+      "expected_titles": [
+        "哈利·波特与魔法石"
+      ]
+    },
+    {
+      "qid": "L0026",
+      "movie_id": "1293172",
+      "title": "末代皇帝",
+      "query": "末代皇帝",
+      "expected_titles": [
+        "末代皇帝"
+      ]
+    },
+    {
+      "qid": "L0027",
+      "movie_id": "1849031",
+      "title": "当幸福来敲门",
+      "query": "当幸福来敲门",
+      "expected_titles": [
+        "当幸福来敲门"
+      ]
+    },
+    {
+      "qid": "L0028",
+      "movie_id": "1291560",
+      "title": "龙猫",
+      "query": "龙猫",
+      "expected_titles": [
+        "龙猫"
+      ]
+    },
+    {
+      "qid": "L0029",
+      "movie_id": "1292365",
+      "title": "活着",
+      "query": "活着",
+      "expected_titles": [
+        "活着"
+      ]
+    },
+    {
+      "qid": "L0030",
+      "movie_id": "3319755",
+      "title": "怦然心动",
+      "query": "怦然心动",
+      "expected_titles": [
+        "怦然心动"
+      ]
+    },
+    {
+      "qid": "L0031",
+      "movie_id": "1851857",
+      "title": "蝙蝠侠：黑暗骑士",
+      "query": "蝙蝠侠：黑暗骑士",
+      "expected_titles": [
+        "蝙蝠侠：黑暗骑士"
+      ]
+    },
+    {
+      "qid": "L0032",
+      "movie_id": "1291552",
+      "title": "指环王3：王者无敌",
+      "query": "指环王3：王者无敌",
+      "expected_titles": [
+        "指环王3：王者无敌"
+      ]
+    },
+    {
+      "qid": "L0033",
+      "movie_id": "26752088",
+      "title": "我不是药神",
+      "query": "我不是药神",
+      "expected_titles": [
+        "我不是药神"
+      ]
+    },
+    {
+      "qid": "L0034",
+      "movie_id": "1300267",
+      "title": "乱世佳人",
+      "query": "乱世佳人",
+      "expected_titles": [
+        "乱世佳人"
+      ]
+    },
+    {
+      "qid": "L0035",
+      "movie_id": "3742360",
+      "title": "让子弹飞",
+      "query": "让子弹飞",
+      "expected_titles": [
+        "让子弹飞"
+      ]
+    },
+    {
+      "qid": "L0036",
+      "movie_id": "2129039",
+      "title": "飞屋环游记",
+      "query": "飞屋环游记",
+      "expected_titles": [
+        "飞屋环游记"
+      ]
+    },
+    {
+      "qid": "L0037",
+      "movie_id": "1308807",
+      "title": "哈尔的移动城堡",
+      "query": "哈尔的移动城堡",
+      "expected_titles": [
+        "哈尔的移动城堡"
+      ]
+    },
+    {
+      "qid": "L0038",
+      "movie_id": "1293182",
+      "title": "十二怒汉",
+      "query": "十二怒汉",
+      "expected_titles": [
+        "十二怒汉"
+      ]
+    },
+    {
+      "qid": "L0039",
+      "movie_id": "25958717",
+      "title": "海蒂和爷爷",
+      "query": "海蒂和爷爷",
+      "expected_titles": [
+        "海蒂和爷爷"
+      ]
+    },
+    {
+      "qid": "L0040",
+      "movie_id": "21937452",
+      "title": "素媛",
+      "query": "素媛",
+      "expected_titles": [
+        "素媛"
+      ]
+    },
+    {
+      "qid": "L0041",
+      "movie_id": "1305487",
+      "title": "猫鼠游戏",
+      "query": "猫鼠游戏",
+      "expected_titles": [
+        "猫鼠游戏"
+      ]
+    },
+    {
+      "qid": "L0042",
+      "movie_id": "1291583",
+      "title": "天空之城",
+      "query": "天空之城",
+      "expected_titles": [
+        "天空之城"
+      ]
+    },
+    {
+      "qid": "L0043",
+      "movie_id": "1291858",
+      "title": "鬼子来了",
+      "query": "鬼子来了",
+      "expected_titles": [
+        "鬼子来了"
+      ]
+    },
+    {
+      "qid": "L0044",
+      "movie_id": "26387939",
+      "title": "摔跤吧！爸爸",
+      "query": "摔跤吧！爸爸",
+      "expected_titles": [
+        "摔跤吧！爸爸"
+      ]
+    },
+    {
+      "qid": "L0045",
+      "movie_id": "1929463",
+      "title": "少年派的奇幻漂流",
+      "query": "少年派的奇幻漂流",
+      "expected_titles": [
+        "少年派的奇幻漂流"
+      ]
+    },
+    {
+      "qid": "L0046",
+      "movie_id": "1291548",
+      "title": "死亡诗社",
+      "query": "死亡诗社",
+      "expected_titles": [
+        "死亡诗社"
+      ]
+    },
+    {
+      "qid": "L0047",
+      "movie_id": "1291572",
+      "title": "指环王2：双塔奇兵",
+      "query": "指环王2：双塔奇兵",
+      "expected_titles": [
+        "指环王2：双塔奇兵"
+      ]
+    },
+    {
+      "qid": "L0048",
+      "movie_id": "1296736",
+      "title": "钢琴家",
+      "query": "钢琴家",
+      "expected_titles": [
+        "钢琴家"
+      ]
+    },
+    {
+      "qid": "L0049",
+      "movie_id": "1299398",
+      "title": "大话西游之月光宝盒",
+      "query": "大话西游之月光宝盒",
+      "expected_titles": [
+        "大话西游之月光宝盒"
+      ]
+    },
+    {
+      "qid": "L0050",
+      "movie_id": "27060077",
+      "title": "绿皮书",
+      "query": "绿皮书",
+      "expected_titles": [
+        "绿皮书"
+      ]
+    },
+    {
+      "qid": "L0051",
+      "movie_id": "30170448",
+      "title": "何以为家",
+      "query": "何以为家",
+      "expected_titles": [
+        "何以为家"
+      ]
+    },
+    {
+      "qid": "L0052",
+      "movie_id": "1298624",
+      "title": "闻香识女人",
+      "query": "闻香识女人",
+      "expected_titles": [
+        "闻香识女人"
+      ]
+    },
+    {
+      "qid": "L0053",
+      "movie_id": "1418019",
+      "title": "大闹天宫",
+      "query": "大闹天宫",
+      "expected_titles": [
+        "大闹天宫"
+      ]
+    },
+    {
+      "qid": "L0054",
+      "movie_id": "1291843",
+      "title": "黑客帝国",
+      "query": "黑客帝国",
+      "expected_titles": [
+        "黑客帝国"
+      ]
+    },
+    {
+      "qid": "L0055",
+      "movie_id": "1291571",
+      "title": "指环王1：护戒使者",
+      "query": "指环王1：护戒使者",
+      "expected_titles": [
+        "指环王1：护戒使者"
+      ]
+    },
+    {
+      "qid": "L0056",
+      "movie_id": "1293839",
+      "title": "罗马假日",
+      "query": "罗马假日",
+      "expected_titles": [
+        "罗马假日"
+      ]
+    },
+    {
+      "qid": "L0057",
+      "movie_id": "1299131",
+      "title": "教父2",
+      "query": "教父2",
+      "expected_titles": [
+        "教父2"
+      ]
+    },
+    {
+      "qid": "L0058",
+      "movie_id": "1301753",
+      "title": "狮子王",
+      "query": "狮子王",
+      "expected_titles": [
+        "狮子王"
+      ]
+    },
+    {
+      "qid": "L0059",
+      "movie_id": "1291828",
+      "title": "天堂电影院",
+      "query": "天堂电影院",
+      "expected_titles": [
+        "天堂电影院"
+      ]
+    },
+    {
+      "qid": "L0060",
+      "movie_id": "1291818",
+      "title": "饮食男女",
+      "query": "饮食男女",
+      "expected_titles": [
+        "饮食男女"
+      ]
+    },
+    {
+      "qid": "L0061",
+      "movie_id": "21937445",
+      "title": "辩护人",
+      "query": "辩护人",
+      "expected_titles": [
+        "辩护人"
+      ]
+    },
+    {
+      "qid": "L0062",
+      "movie_id": "1485260",
+      "title": "本杰明·巴顿奇事",
+      "query": "本杰明·巴顿奇事",
+      "expected_titles": [
+        "本杰明·巴顿奇事"
+      ]
+    },
+    {
+      "qid": "L0063",
+      "movie_id": "1292000",
+      "title": "搏击俱乐部",
+      "query": "搏击俱乐部",
+      "expected_titles": [
+        "搏击俱乐部"
+      ]
+    },
+    {
+      "qid": "L0064",
+      "movie_id": "1306029",
+      "title": "美丽心灵",
+      "query": "美丽心灵",
+      "expected_titles": [
+        "美丽心灵"
+      ]
+    },
+    {
+      "qid": "L0065",
+      "movie_id": "3008247",
+      "title": "穿条纹睡衣的男孩",
+      "query": "穿条纹睡衣的男孩",
+      "expected_titles": [
+        "穿条纹睡衣的男孩"
+      ]
+    },
+    {
+      "qid": "L0066",
+      "movie_id": "1291543",
+      "title": "功夫",
+      "query": "功夫",
+      "expected_titles": [
+        "功夫"
+      ]
+    },
+    {
+      "qid": "L0067",
+      "movie_id": "3011235",
+      "title": "哈利·波特与死亡圣器(下)",
+      "query": "哈利·波特与死亡圣器(下)",
+      "expected_titles": [
+        "哈利·波特与死亡圣器(下)"
+      ]
+    },
+    {
+      "qid": "L0068",
+      "movie_id": "1293350",
+      "title": "两杆大烟枪",
+      "query": "两杆大烟枪",
+      "expected_titles": [
+        "两杆大烟枪"
+      ]
+    },
+    {
+      "qid": "L0069",
+      "movie_id": "1292220",
+      "title": "情书",
+      "query": "情书",
+      "expected_titles": [
+        "情书"
+      ]
+    },
+    {
+      "qid": "L0070",
+      "movie_id": "1294408",
+      "title": "音乐之声",
+      "query": "音乐之声",
+      "expected_titles": [
+        "音乐之声"
+      ]
+    },
+    {
+      "qid": "L0071",
+      "movie_id": "1900841",
+      "title": "窃听风暴",
+      "query": "窃听风暴",
+      "expected_titles": [
+        "窃听风暴"
+      ]
+    },
+    {
+      "qid": "L0072",
+      "movie_id": "1291544",
+      "title": "哈利·波特与阿兹卡班的囚徒",
+      "query": "哈利·波特与阿兹卡班的囚徒",
+      "expected_titles": [
+        "哈利·波特与阿兹卡班的囚徒"
+      ]
+    },
+    {
+      "qid": "L0073",
+      "movie_id": "1652587",
+      "title": "阿凡达",
+      "query": "阿凡达",
+      "expected_titles": [
+        "阿凡达"
+      ]
+    },
+    {
+      "qid": "L0074",
+      "movie_id": "1292402",
+      "title": "西西里的美丽传说",
+      "query": "西西里的美丽传说",
+      "expected_titles": [
+        "西西里的美丽传说"
+      ]
+    },
+    {
+      "qid": "L0075",
+      "movie_id": "26580232",
+      "title": "看不见的客人",
+      "query": "看不见的客人",
+      "expected_titles": [
+        "看不见的客人"
+      ]
+    },
+    {
+      "qid": "L0076",
+      "movie_id": "1292849",
+      "title": "拯救大兵瑞恩",
+      "query": "拯救大兵瑞恩",
+      "expected_titles": [
+        "拯救大兵瑞恩"
+      ]
+    },
+    {
+      "qid": "L0077",
+      "movie_id": "1293544",
+      "title": "沉默的羔羊",
+      "query": "沉默的羔羊",
+      "expected_titles": [
+        "沉默的羔羊"
+      ]
+    },
+    {
+      "qid": "L0078",
+      "movie_id": "1303021",
+      "title": "小鞋子",
+      "query": "小鞋子",
+      "expected_titles": [
+        "小鞋子"
+      ]
+    },
+    {
+      "qid": "L0079",
+      "movie_id": "36445098",
+      "title": "还有明天",
+      "query": "还有明天",
+      "expected_titles": [
+        "还有明天"
+      ]
+    },
+    {
+      "qid": "L0080",
+      "movie_id": "1292343",
+      "title": "蝴蝶效应",
+      "query": "蝴蝶效应",
+      "expected_titles": [
+        "蝴蝶效应"
+      ]
+    },
+    {
+      "qid": "L0081",
+      "movie_id": "11525673",
+      "title": "布达佩斯大饭店",
+      "query": "布达佩斯大饭店",
+      "expected_titles": [
+        "布达佩斯大饭店"
+      ]
+    },
+    {
+      "qid": "L0082",
+      "movie_id": "1292224",
+      "title": "飞越疯人院",
+      "query": "飞越疯人院",
+      "expected_titles": [
+        "飞越疯人院"
+      ]
+    },
+    {
+      "qid": "L0083",
+      "movie_id": "2334904",
+      "title": "禁闭岛",
+      "query": "禁闭岛",
+      "expected_titles": [
+        "禁闭岛"
+      ]
+    },
+    {
+      "qid": "L0084",
+      "movie_id": "1292656",
+      "title": "心灵捕手",
+      "query": "心灵捕手",
+      "expected_titles": [
+        "心灵捕手"
+      ]
+    },
+    {
+      "qid": "L0085",
+      "movie_id": "1780330",
+      "title": "致命魔术",
+      "query": "致命魔术",
+      "expected_titles": [
+        "致命魔术"
+      ]
+    },
+    {
+      "qid": "L0086",
+      "movie_id": "1291832",
+      "title": "低俗小说",
+      "query": "低俗小说",
+      "expected_titles": [
+        "低俗小说"
+      ]
+    },
+    {
+      "qid": "L0087",
+      "movie_id": "1296996",
+      "title": "哈利·波特与密室",
+      "query": "哈利·波特与密室",
+      "expected_titles": [
+        "哈利·波特与密室"
+      ]
+    },
+    {
+      "qid": "L0088",
+      "movie_id": "1292434",
+      "title": "一一",
+      "query": "一一",
+      "expected_titles": [
+        "一一"
+      ]
+    },
+    {
+      "qid": "L0089",
+      "movie_id": "5322596",
+      "title": "超脱",
+      "query": "超脱",
+      "expected_titles": [
+        "超脱"
+      ]
+    },
+    {
+      "qid": "L0090",
+      "movie_id": "1302425",
+      "title": "喜剧之王",
+      "query": "喜剧之王",
+      "expected_titles": [
+        "喜剧之王"
+      ]
+    },
+    {
+      "qid": "L0091",
+      "movie_id": "1297192",
+      "title": "致命ID",
+      "query": "致命ID",
+      "expected_titles": [
+        "致命ID"
+      ]
+    },
+    {
+      "qid": "L0092",
+      "movie_id": "1300299",
+      "title": "杀人回忆",
+      "query": "杀人回忆",
+      "expected_titles": [
+        "杀人回忆"
+      ]
+    },
+    {
+      "qid": "L0093",
+      "movie_id": "1294371",
+      "title": "摩登时代",
+      "query": "摩登时代",
+      "expected_titles": [
+        "摩登时代"
+      ]
+    },
+    {
+      "qid": "L0094",
+      "movie_id": "1298070",
+      "title": "加勒比海盗",
+      "query": "加勒比海盗",
+      "expected_titles": [
+        "加勒比海盗"
+      ]
+    },
+    {
+      "qid": "L0095",
+      "movie_id": "1292679",
+      "title": "春光乍泄",
+      "query": "春光乍泄",
+      "expected_titles": [
+        "春光乍泄"
+      ]
+    },
+    {
+      "qid": "L0096",
+      "movie_id": "3442220",
+      "title": "海豚湾",
+      "query": "海豚湾",
+      "expected_titles": [
+        "海豚湾"
+      ]
+    },
+    {
+      "qid": "L0097",
+      "movie_id": "1292262",
+      "title": "美国往事",
+      "query": "美国往事",
+      "expected_titles": [
+        "美国往事"
+      ]
+    },
+    {
+      "qid": "L0098",
+      "movie_id": "1292223",
+      "title": "七宗罪",
+      "query": "七宗罪",
+      "expected_titles": [
+        "七宗罪"
+      ]
+    },
+    {
+      "qid": "L0099",
+      "movie_id": "1865703",
+      "title": "红辣椒",
+      "query": "红辣椒",
+      "expected_titles": [
+        "红辣椒"
+      ]
+    },
+    {
+      "qid": "L0100",
+      "movie_id": "1306249",
+      "title": "唐伯虎点秋香",
+      "query": "唐伯虎点秋香",
+      "expected_titles": [
+        "唐伯虎点秋香"
+      ]
+    },
+    {
+      "qid": "L0101",
+      "movie_id": "6985810",
+      "title": "狩猎",
+      "query": "狩猎",
+      "expected_titles": [
+        "狩猎"
+      ]
+    },
+    {
+      "qid": "L0102",
+      "movie_id": "27010768",
+      "title": "寄生虫",
+      "query": "寄生虫",
+      "expected_titles": [
+        "寄生虫"
+      ]
+    },
+    {
+      "qid": "L0103",
+      "movie_id": "1297359",
+      "title": "幽灵公主",
+      "query": "幽灵公主",
+      "expected_titles": [
+        "幽灵公主"
+      ]
+    },
+    {
+      "qid": "L0104",
+      "movie_id": "1305164",
+      "title": "甜蜜蜜",
+      "query": "甜蜜蜜",
+      "expected_titles": [
+        "甜蜜蜜"
+      ]
+    },
+    {
+      "qid": "L0105",
+      "movie_id": "3395373",
+      "title": "蝙蝠侠：黑暗骑士崛起",
+      "query": "蝙蝠侠：黑暗骑士崛起",
+      "expected_titles": [
+        "蝙蝠侠：黑暗骑士崛起"
+      ]
+    },
+    {
+      "qid": "L0106",
+      "movie_id": "1428581",
+      "title": "天书奇谭",
+      "query": "天书奇谭",
+      "expected_titles": [
+        "天书奇谭"
+      ]
+    },
+    {
+      "qid": "L0107",
+      "movie_id": "11026735",
+      "title": "超能陆战队",
+      "query": "超能陆战队",
+      "expected_titles": [
+        "超能陆战队"
+      ]
+    },
+    {
+      "qid": "L0108",
+      "movie_id": "1461403",
+      "title": "茶馆",
+      "query": "茶馆",
+      "expected_titles": [
+        "茶馆"
+      ]
+    },
+    {
+      "qid": "L0109",
+      "movie_id": "1297630",
+      "title": "第六感",
+      "query": "第六感",
+      "expected_titles": [
+        "第六感"
+      ]
+    },
+    {
+      "qid": "L0110",
+      "movie_id": "10777687",
+      "title": "7号房的礼物",
+      "query": "7号房的礼物",
+      "expected_titles": [
+        "7号房的礼物"
+      ]
+    },
+    {
+      "qid": "L0111",
+      "movie_id": "1291990",
+      "title": "爱在日落黄昏时",
+      "query": "爱在日落黄昏时",
+      "expected_titles": [
+        "爱在日落黄昏时"
+      ]
+    },
+    {
+      "qid": "L0112",
+      "movie_id": "10533913",
+      "title": "头脑特工队",
+      "query": "头脑特工队",
+      "expected_titles": [
+        "头脑特工队"
+      ]
+    },
+    {
+      "qid": "L0113",
+      "movie_id": "1296339",
+      "title": "爱在黎明破晓前",
+      "query": "爱在黎明破晓前",
+      "expected_titles": [
+        "爱在黎明破晓前"
+      ]
+    },
+    {
+      "qid": "L0114",
+      "movie_id": "1309055",
+      "title": "哈利·波特与火焰杯",
+      "query": "哈利·波特与火焰杯",
+      "expected_titles": [
+        "哈利·波特与火焰杯"
+      ]
+    },
+    {
+      "qid": "L0115",
+      "movie_id": "1395091",
+      "title": "未麻的部屋",
+      "query": "未麻的部屋",
+      "expected_titles": [
+        "未麻的部屋"
+      ]
+    },
+    {
+      "qid": "L0116",
+      "movie_id": "1787291",
+      "title": "被嫌弃的松子的一生",
+      "query": "被嫌弃的松子的一生",
+      "expected_titles": [
+        "被嫌弃的松子的一生"
+      ]
+    },
+    {
+      "qid": "L0117",
+      "movie_id": "4202302",
+      "title": "借东西的小人阿莉埃蒂",
+      "query": "借东西的小人阿莉埃蒂",
+      "expected_titles": [
+        "借东西的小人阿莉埃蒂"
+      ]
+    },
+    {
+      "qid": "L0118",
+      "movie_id": "1291999",
+      "title": "重庆森林",
+      "query": "重庆森林",
+      "expected_titles": [
+        "重庆森林"
+      ]
+    },
+    {
+      "qid": "L0119",
+      "movie_id": "1293359",
+      "title": "菊次郎的夏天",
+      "query": "菊次郎的夏天",
+      "expected_titles": [
+        "菊次郎的夏天"
+      ]
+    },
+    {
+      "qid": "L0120",
+      "movie_id": "2149806",
+      "title": "入殓师",
+      "query": "入殓师",
+      "expected_titles": [
+        "入殓师"
+      ]
+    },
+    {
+      "qid": "L0121",
+      "movie_id": "1418834",
+      "title": "断背山",
+      "query": "断背山",
+      "expected_titles": [
+        "断背山"
+      ]
+    },
+    {
+      "qid": "L0122",
+      "movie_id": "1292370",
+      "title": "剪刀手爱德华",
+      "query": "剪刀手爱德华",
+      "expected_titles": [
+        "剪刀手爱德华"
+      ]
+    },
+    {
+      "qid": "L0123",
+      "movie_id": "10577869",
+      "title": "时空恋旅人",
+      "query": "时空恋旅人",
+      "expected_titles": [
+        "时空恋旅人"
+      ]
+    },
+    {
+      "qid": "L0124",
+      "movie_id": "1294639",
+      "title": "勇敢的心",
+      "query": "勇敢的心",
+      "expected_titles": [
+        "勇敢的心"
+      ]
+    },
+    {
+      "qid": "L0125",
+      "movie_id": "1858711",
+      "title": "玩具总动员3",
+      "query": "玩具总动员3",
+      "expected_titles": [
+        "玩具总动员3"
+      ]
+    },
+    {
+      "qid": "L0126",
+      "movie_id": "1418200",
+      "title": "傲慢与偏见",
+      "query": "傲慢与偏见",
+      "expected_titles": [
+        "傲慢与偏见"
+      ]
+    },
+    {
+      "qid": "L0127",
+      "movie_id": "2353023",
+      "title": "驯龙高手",
+      "query": "驯龙高手",
+      "expected_titles": [
+        "驯龙高手"
+      ]
+    },
+    {
+      "qid": "L0128",
+      "movie_id": "10437779",
+      "title": "新世界",
+      "query": "新世界",
+      "expected_titles": [
+        "新世界"
+      ]
+    },
+    {
+      "qid": "L0129",
+      "movie_id": "21318488",
+      "title": "消失的爱人",
+      "query": "消失的爱人",
+      "expected_titles": [
+        "消失的爱人"
+      ]
+    },
+    {
+      "qid": "L0130",
+      "movie_id": "1292337",
+      "title": "无人知晓",
+      "query": "无人知晓",
+      "expected_titles": [
+        "无人知晓"
+      ]
+    },
+    {
+      "qid": "L0131",
+      "movie_id": "1297447",
+      "title": "倩女幽魂",
+      "query": "倩女幽魂",
+      "expected_titles": [
+        "倩女幽魂"
+      ]
+    },
+    {
+      "qid": "L0132",
+      "movie_id": "1291557",
+      "title": "花样年华",
+      "query": "花样年华",
+      "expected_titles": [
+        "花样年华"
+      ]
+    },
+    {
+      "qid": "L0133",
+      "movie_id": "1828115",
+      "title": "色，戒",
+      "query": "色，戒",
+      "expected_titles": [
+        "色，戒"
+      ]
+    },
+    {
+      "qid": "L0134",
+      "movie_id": "26628357",
+      "title": "一个叫欧维的男人决定去死",
+      "query": "一个叫欧维的男人决定去死",
+      "expected_titles": [
+        "一个叫欧维的男人决定去死"
+      ]
+    },
+    {
+      "qid": "L0135",
+      "movie_id": "1291579",
+      "title": "怪兽电力公司",
+      "query": "怪兽电力公司",
+      "expected_titles": [
+        "怪兽电力公司"
+      ]
+    },
+    {
+      "qid": "L0136",
+      "movie_id": "1294240",
+      "title": "教父3",
+      "query": "教父3",
+      "expected_titles": [
+        "教父3"
+      ]
+    },
+    {
+      "qid": "L0137",
+      "movie_id": "1300992",
+      "title": "完美的世界",
+      "query": "完美的世界",
+      "expected_titles": [
+        "完美的世界"
+      ]
+    },
+    {
+      "qid": "L0138",
+      "movie_id": "1297518",
+      "title": "九品芝麻官",
+      "query": "九品芝麻官",
+      "expected_titles": [
+        "九品芝麻官"
+      ]
+    },
+    {
+      "qid": "L0139",
+      "movie_id": "1292215",
+      "title": "天使爱美丽",
+      "query": "天使爱美丽",
+      "expected_titles": [
+        "天使爱美丽"
+      ]
+    },
+    {
+      "qid": "L0140",
+      "movie_id": "25814705",
+      "title": "小森林 夏秋篇",
+      "query": "小森林 夏秋篇",
+      "expected_titles": [
+        "小森林 夏秋篇"
+      ]
+    },
+    {
+      "qid": "L0141",
+      "movie_id": "1307315",
+      "title": "哪吒闹海",
+      "query": "哪吒闹海",
+      "expected_titles": [
+        "哪吒闹海"
+      ]
+    },
+    {
+      "qid": "L0142",
+      "movie_id": "1291875",
+      "title": "阳光灿烂的日子",
+      "query": "阳光灿烂的日子",
+      "expected_titles": [
+        "阳光灿烂的日子"
+      ]
+    },
+    {
+      "qid": "L0143",
+      "movie_id": "6307447",
+      "title": "被解救的姜戈",
+      "query": "被解救的姜戈",
+      "expected_titles": [
+        "被解救的姜戈"
+      ]
+    },
+    {
+      "qid": "L0144",
+      "movie_id": "1297052",
+      "title": "侧耳倾听",
+      "query": "侧耳倾听",
+      "expected_titles": [
+        "侧耳倾听"
+      ]
+    },
+    {
+      "qid": "L0145",
+      "movie_id": "1292274",
+      "title": "幸福终点站",
+      "query": "幸福终点站",
+      "expected_titles": [
+        "幸福终点站"
+      ]
+    },
+    {
+      "qid": "L0146",
+      "movie_id": "25986180",
+      "title": "釜山行",
+      "query": "釜山行",
+      "expected_titles": [
+        "釜山行"
+      ]
+    },
+    {
+      "qid": "L0147",
+      "movie_id": "26799731",
+      "title": "请以你的名字呼唤我",
+      "query": "请以你的名字呼唤我",
+      "expected_titles": [
+        "请以你的名字呼唤我"
+      ]
+    },
+    {
+      "qid": "L0148",
+      "movie_id": "3287562",
+      "title": "神偷奶爸",
+      "query": "神偷奶爸",
+      "expected_titles": [
+        "神偷奶爸"
+      ]
+    },
+    {
+      "qid": "L0149",
+      "movie_id": "25814707",
+      "title": "小森林 冬春篇",
+      "query": "小森林 冬春篇",
+      "expected_titles": [
+        "小森林 冬春篇"
+      ]
+    },
+    {
+      "qid": "L0150",
+      "movie_id": "1303037",
+      "title": "喜宴",
+      "query": "喜宴",
+      "expected_titles": [
+        "喜宴"
+      ]
+    },
+    {
+      "qid": "L0151",
+      "movie_id": "5989818",
+      "title": "萤火之森",
+      "query": "萤火之森",
+      "expected_titles": [
+        "萤火之森"
+      ]
+    },
+    {
+      "qid": "L0152",
+      "movie_id": "4268598",
+      "title": "告白",
+      "query": "告白",
+      "expected_titles": [
+        "告白"
+      ]
+    },
+    {
+      "qid": "L0153",
+      "movie_id": "35426925",
+      "title": "机器人之梦",
+      "query": "机器人之梦",
+      "expected_titles": [
+        "机器人之梦"
+      ]
+    },
+    {
+      "qid": "L0154",
+      "movie_id": "1295399",
+      "title": "七武士",
+      "query": "七武士",
+      "expected_titles": [
+        "七武士"
+      ]
+    },
+    {
+      "qid": "L0155",
+      "movie_id": "4920389",
+      "title": "头号玩家",
+      "query": "头号玩家",
+      "expected_titles": [
+        "头号玩家"
+      ]
+    },
+    {
+      "qid": "L0156",
+      "movie_id": "3072124",
+      "title": "玛丽和麦克斯",
+      "query": "玛丽和麦克斯",
+      "expected_titles": [
+        "玛丽和麦克斯"
+      ]
+    },
+    {
+      "qid": "L0157",
+      "movie_id": "10463953",
+      "title": "模仿游戏",
+      "query": "模仿游戏",
+      "expected_titles": [
+        "模仿游戏"
+      ]
+    },
+    {
+      "qid": "L0158",
+      "movie_id": "24733428",
+      "title": "心灵奇旅",
+      "query": "心灵奇旅",
+      "expected_titles": [
+        "心灵奇旅"
+      ]
+    },
+    {
+      "qid": "L0159",
+      "movie_id": "1293181",
+      "title": "惊魂记",
+      "query": "惊魂记",
+      "expected_titles": [
+        "惊魂记"
+      ]
+    },
+    {
+      "qid": "L0160",
+      "movie_id": "1291545",
+      "title": "大鱼",
+      "query": "大鱼",
+      "expected_titles": [
+        "大鱼"
+      ]
+    },
+    {
+      "qid": "L0161",
+      "movie_id": "1307856",
+      "title": "背靠背，脸对脸",
+      "query": "背靠背，脸对脸",
+      "expected_titles": [
+        "背靠背，脸对脸"
+      ]
+    },
+    {
+      "qid": "L0162",
+      "movie_id": "26683290",
+      "title": "你的名字。",
+      "query": "你的名字。",
+      "expected_titles": [
+        "你的名字。"
+      ]
+    },
+    {
+      "qid": "L0163",
+      "movie_id": "26325320",
+      "title": "血战钢锯岭",
+      "query": "血战钢锯岭",
+      "expected_titles": [
+        "血战钢锯岭"
+      ]
+    },
+    {
+      "qid": "L0164",
+      "movie_id": "1422283",
+      "title": "高山下的花环",
+      "query": "高山下的花环",
+      "expected_titles": [
+        "高山下的花环"
+      ]
+    },
+    {
+      "qid": "L0165",
+      "movie_id": "1291992",
+      "title": "末路狂花",
+      "query": "末路狂花",
+      "expected_titles": [
+        "末路狂花"
+      ]
+    },
+    {
+      "qid": "L0166",
+      "movie_id": "1316510",
+      "title": "射雕英雄传之东成西就",
+      "query": "射雕英雄传之东成西就",
+      "expected_titles": [
+        "射雕英雄传之东成西就"
+      ]
+    },
+    {
+      "qid": "L0167",
+      "movie_id": "1306861",
+      "title": "我是山姆",
+      "query": "我是山姆",
+      "expected_titles": [
+        "我是山姆"
+      ]
+    },
+    {
+      "qid": "L0168",
+      "movie_id": "4917726",
+      "title": "阳光姐妹淘",
+      "query": "阳光姐妹淘",
+      "expected_titles": [
+        "阳光姐妹淘"
+      ]
+    },
+    {
+      "qid": "L0169",
+      "movie_id": "1302467",
+      "title": "黑客帝国3：矩阵革命",
+      "query": "黑客帝国3：矩阵革命",
+      "expected_titles": [
+        "黑客帝国3：矩阵革命"
+      ]
+    },
+    {
+      "qid": "L0170",
+      "movie_id": "21360417",
+      "title": "恐怖直播",
+      "query": "恐怖直播",
+      "expected_titles": [
+        "恐怖直播"
+      ]
+    },
+    {
+      "qid": "L0171",
+      "movie_id": "1578507",
+      "title": "谍影重重3",
+      "query": "谍影重重3",
+      "expected_titles": [
+        "谍影重重3"
+      ]
+    },
+    {
+      "qid": "L0172",
+      "movie_id": "27119724",
+      "title": "小丑",
+      "query": "小丑",
+      "expected_titles": [
+        "小丑"
+      ]
+    },
+    {
+      "qid": "L0173",
+      "movie_id": "1307106",
+      "title": "无间道2",
+      "query": "无间道2",
+      "expected_titles": [
+        "无间道2"
+      ]
+    },
+    {
+      "qid": "L0174",
+      "movie_id": "26611804",
+      "title": "三块广告牌",
+      "query": "三块广告牌",
+      "expected_titles": [
+        "三块广告牌"
+      ]
+    },
+    {
+      "qid": "L0175",
+      "movie_id": "1417598",
+      "title": "电锯惊魂",
+      "query": "电锯惊魂",
+      "expected_titles": [
+        "电锯惊魂"
+      ]
+    },
+    {
+      "qid": "L0176",
+      "movie_id": "1793929",
+      "title": "达拉斯买家俱乐部",
+      "query": "达拉斯买家俱乐部",
+      "expected_titles": [
+        "达拉斯买家俱乐部"
+      ]
+    },
+    {
+      "qid": "L0177",
+      "movie_id": "1907966",
+      "title": "疯狂原始人",
+      "query": "疯狂原始人",
+      "expected_titles": [
+        "疯狂原始人"
+      ]
+    },
+    {
+      "qid": "L0178",
+      "movie_id": "1862151",
+      "title": "疯狂的石头",
+      "query": "疯狂的石头",
+      "expected_titles": [
+        "疯狂的石头"
+      ]
+    },
+    {
+      "qid": "L0179",
+      "movie_id": "1300374",
+      "title": "绿里奇迹",
+      "query": "绿里奇迹",
+      "expected_titles": [
+        "绿里奇迹"
+      ]
+    },
+    {
+      "qid": "L0180",
+      "movie_id": "1293460",
+      "title": "雨中曲",
+      "query": "雨中曲",
+      "expected_titles": [
+        "雨中曲"
+      ]
+    },
+    {
+      "qid": "L0181",
+      "movie_id": "1292226",
+      "title": "2001太空漫游",
+      "query": "2001太空漫游",
+      "expected_titles": [
+        "2001太空漫游"
+      ]
+    },
+    {
+      "qid": "L0182",
+      "movie_id": "10808442",
+      "title": "爱在午夜降临前",
+      "query": "爱在午夜降临前",
+      "expected_titles": [
+        "爱在午夜降临前"
+      ]
+    },
+    {
+      "qid": "L0183",
+      "movie_id": "25895901",
+      "title": "海街日记",
+      "query": "海街日记",
+      "expected_titles": [
+        "海街日记"
+      ]
+    },
+    {
+      "qid": "L0184",
+      "movie_id": "1292208",
+      "title": "上帝之城",
+      "query": "上帝之城",
+      "expected_titles": [
+        "上帝之城"
+      ]
+    },
+    {
+      "qid": "L0185",
+      "movie_id": "25917973",
+      "title": "心迷宫",
+      "query": "心迷宫",
+      "expected_titles": [
+        "心迷宫"
+      ]
+    },
+    {
+      "qid": "L0186",
+      "movie_id": "1291585",
+      "title": "风之谷",
+      "query": "风之谷",
+      "expected_titles": [
+        "风之谷"
+      ]
+    },
+    {
+      "qid": "L0187",
+      "movie_id": "1304447",
+      "title": "记忆碎片",
+      "query": "记忆碎片",
+      "expected_titles": [
+        "记忆碎片"
+      ]
+    },
+    {
+      "qid": "L0188",
+      "movie_id": "1297574",
+      "title": "英雄本色",
+      "query": "英雄本色",
+      "expected_titles": [
+        "英雄本色"
+      ]
+    },
+    {
+      "qid": "L0189",
+      "movie_id": "1295409",
+      "title": "纵横四海",
+      "query": "纵横四海",
+      "expected_titles": [
+        "纵横四海"
+      ]
+    },
+    {
+      "qid": "L0190",
+      "movie_id": "3011051",
+      "title": "恐怖游轮",
+      "query": "恐怖游轮",
+      "expected_titles": [
+        "恐怖游轮"
+      ]
+    },
+    {
+      "qid": "L0191",
+      "movie_id": "6534248",
+      "title": "无敌破坏王",
+      "query": "无敌破坏王",
+      "expected_titles": [
+        "无敌破坏王"
+      ]
+    },
+    {
+      "qid": "L0192",
+      "movie_id": "1297880",
+      "title": "芙蓉镇",
+      "query": "芙蓉镇",
+      "expected_titles": [
+        "芙蓉镇"
+      ]
+    },
+    {
+      "qid": "L0193",
+      "movie_id": "1307811",
+      "title": "魔女宅急便",
+      "query": "魔女宅急便",
+      "expected_titles": [
+        "魔女宅急便"
+      ]
+    },
+    {
+      "qid": "L0194",
+      "movie_id": "1292329",
+      "title": "牯岭街少年杀人事件",
+      "query": "牯岭街少年杀人事件",
+      "expected_titles": [
+        "牯岭街少年杀人事件"
+      ]
+    },
+    {
+      "qid": "L0195",
+      "movie_id": "27622447",
+      "title": "小偷家族",
+      "query": "小偷家族",
+      "expected_titles": [
+        "小偷家族"
+      ]
+    },
+    {
+      "qid": "L0196",
+      "movie_id": "1310177",
+      "title": "东京教父",
+      "query": "东京教父",
+      "expected_titles": [
+        "东京教父"
+      ]
+    },
+    {
+      "qid": "L0197",
+      "movie_id": "1291578",
+      "title": "冰川时代",
+      "query": "冰川时代",
+      "expected_titles": [
+        "冰川时代"
+      ]
+    },
+    {
+      "qid": "L0198",
+      "movie_id": "1291822",
+      "title": "卢旺达饭店",
+      "query": "卢旺达饭店",
+      "expected_titles": [
+        "卢旺达饭店"
+      ]
+    },
+    {
+      "qid": "L0199",
+      "movie_id": "1959195",
+      "title": "忠犬八公物语",
+      "query": "忠犬八公物语",
+      "expected_titles": [
+        "忠犬八公物语"
+      ]
+    },
+    {
+      "qid": "L0200",
+      "movie_id": "3792799",
+      "title": "岁月神偷",
+      "query": "岁月神偷",
+      "expected_titles": [
+        "岁月神偷"
+      ]
+    },
+    {
+      "qid": "L0201",
+      "movie_id": "2133323",
+      "title": "白日梦想家",
+      "query": "白日梦想家",
+      "expected_titles": [
+        "白日梦想家"
+      ]
+    },
+    {
+      "qid": "L0202",
+      "movie_id": "25934014",
+      "title": "爱乐之城",
+      "query": "爱乐之城",
+      "expected_titles": [
+        "爱乐之城"
+      ]
+    },
+    {
+      "qid": "L0203",
+      "movie_id": "1867345",
+      "title": "遗愿清单",
+      "query": "遗愿清单",
+      "expected_titles": [
+        "遗愿清单"
+      ]
+    },
+    {
+      "qid": "L0204",
+      "movie_id": "34874432",
+      "title": "花束般的恋爱",
+      "query": "花束般的恋爱",
+      "expected_titles": [
+        "花束般的恋爱"
+      ]
+    },
+    {
+      "qid": "L0205",
+      "movie_id": "3075287",
+      "title": "源代码",
+      "query": "源代码",
+      "expected_titles": [
+        "源代码"
+      ]
+    },
+    {
+      "qid": "L0206",
+      "movie_id": "27059130",
+      "title": "大佛普拉斯",
+      "query": "大佛普拉斯",
+      "expected_titles": [
+        "大佛普拉斯"
+      ]
+    },
+    {
+      "qid": "L0207",
+      "movie_id": "24750126",
+      "title": "荒蛮故事",
+      "query": "荒蛮故事",
+      "expected_titles": [
+        "荒蛮故事"
+      ]
+    },
+    {
+      "qid": "L0208",
+      "movie_id": "3592854",
+      "title": "疯狂的麦克斯4：狂暴之路",
+      "query": "疯狂的麦克斯4：狂暴之路",
+      "expected_titles": [
+        "疯狂的麦克斯4：狂暴之路"
+      ]
+    },
+    {
+      "qid": "L0209",
+      "movie_id": "1308857",
+      "title": "可可西里",
+      "query": "可可西里",
+      "expected_titles": [
+        "可可西里"
+      ]
+    },
+    {
+      "qid": "L0210",
+      "movie_id": "5300054",
+      "title": "波西米亚狂想曲",
+      "query": "波西米亚狂想曲",
+      "expected_titles": [
+        "波西米亚狂想曲"
+      ]
+    },
+    {
+      "qid": "L0211",
+      "movie_id": "4848115",
+      "title": "你看起来好像很好吃",
+      "query": "你看起来好像很好吃",
+      "expected_titles": [
+        "你看起来好像很好吃"
+      ]
+    },
+    {
+      "qid": "L0212",
+      "movie_id": "2209573",
+      "title": "贫民窟的百万富翁",
+      "query": "贫民窟的百万富翁",
+      "expected_titles": [
+        "贫民窟的百万富翁"
+      ]
+    },
+    {
+      "qid": "L0213",
+      "movie_id": "1293323",
+      "title": "大红灯笼高高挂",
+      "query": "大红灯笼高高挂",
+      "expected_titles": [
+        "大红灯笼高高挂"
+      ]
+    },
+    {
+      "qid": "L0214",
+      "movie_id": "1438652",
+      "title": "无耻混蛋",
+      "query": "无耻混蛋",
+      "expected_titles": [
+        "无耻混蛋"
+      ]
+    },
+    {
+      "qid": "L0215",
+      "movie_id": "1293908",
+      "title": "城市之光",
+      "query": "城市之光",
+      "expected_titles": [
+        "城市之光"
+      ]
+    },
+    {
+      "qid": "L0216",
+      "movie_id": "2051007",
+      "title": "哈利·波特与死亡圣器(上)",
+      "query": "哈利·波特与死亡圣器(上)",
+      "expected_titles": [
+        "哈利·波特与死亡圣器(上)"
+      ]
+    },
+    {
+      "qid": "L0217",
+      "movie_id": "1291844",
+      "title": "终结者2：审判日",
+      "query": "终结者2：审判日",
+      "expected_titles": [
+        "终结者2：审判日"
+      ]
+    },
+    {
+      "qid": "L0218",
+      "movie_id": "25773932",
+      "title": "爆裂鼓手",
+      "query": "爆裂鼓手",
+      "expected_titles": [
+        "爆裂鼓手"
+      ]
+    },
+    {
+      "qid": "L0219",
+      "movie_id": "1303394",
+      "title": "青蛇",
+      "query": "青蛇",
+      "expected_titles": [
+        "青蛇"
+      ]
+    },
+    {
+      "qid": "L0220",
+      "movie_id": "1292328",
+      "title": "东邪西毒",
+      "query": "东邪西毒",
+      "expected_titles": [
+        "东邪西毒"
+      ]
+    },
+    {
+      "qid": "L0221",
+      "movie_id": "1978709",
+      "title": "黑天鹅",
+      "query": "黑天鹅",
+      "expected_titles": [
+        "黑天鹅"
+      ]
+    },
+    {
+      "qid": "L0222",
+      "movie_id": "1292287",
+      "title": "新龙门客栈",
+      "query": "新龙门客栈",
+      "expected_titles": [
+        "新龙门客栈"
+      ]
+    },
+    {
+      "qid": "L0223",
+      "movie_id": "1300117",
+      "title": "千钧一发",
+      "query": "千钧一发",
+      "expected_titles": [
+        "千钧一发"
+      ]
+    },
+    {
+      "qid": "L0224",
+      "movie_id": "4739952",
+      "title": "初恋这件小事",
+      "query": "初恋这件小事",
+      "expected_titles": [
+        "初恋这件小事"
+      ]
+    },
+    {
+      "qid": "L0225",
+      "movie_id": "1302827",
+      "title": "人工智能",
+      "query": "人工智能",
+      "expected_titles": [
+        "人工智能"
+      ]
+    },
+    {
+      "qid": "L0226",
+      "movie_id": "1959877",
+      "title": "崖上的波妞",
+      "query": "崖上的波妞",
+      "expected_titles": [
+        "崖上的波妞"
+      ]
+    },
+    {
+      "qid": "L0227",
+      "movie_id": "25807345",
+      "title": "彗星来的那一夜",
+      "query": "彗星来的那一夜",
+      "expected_titles": [
+        "彗星来的那一夜"
+      ]
+    },
+    {
+      "qid": "L0228",
+      "movie_id": "1457217",
+      "title": "哈利·波特与凤凰社",
+      "query": "哈利·波特与凤凰社",
+      "expected_titles": [
+        "哈利·波特与凤凰社"
+      ]
+    },
+    {
+      "qid": "L0229",
+      "movie_id": "1296909",
+      "title": "虎口脱险",
+      "query": "虎口脱险",
+      "expected_titles": [
+        "虎口脱险"
+      ]
+    },
+    {
+      "qid": "L0230",
+      "movie_id": "1291870",
+      "title": "雨人",
+      "query": "雨人",
+      "expected_titles": [
+        "雨人"
+      ]
+    },
+    {
+      "qid": "L0231",
+      "movie_id": "25980443",
+      "title": "海边的曼彻斯特",
+      "query": "海边的曼彻斯特",
+      "expected_titles": [
+        "海边的曼彻斯特"
+      ]
+    },
+    {
+      "qid": "L0232",
+      "movie_id": "1291879",
+      "title": "罗生门",
+      "query": "罗生门",
+      "expected_titles": [
+        "罗生门"
+      ]
+    },
+    {
+      "qid": "L0233",
+      "movie_id": "25864085",
+      "title": "火星救援",
+      "query": "火星救援",
+      "expected_titles": [
+        "火星救援"
+      ]
+    },
+    {
+      "qid": "L0234",
+      "movie_id": "1309163",
+      "title": "恋恋笔记本",
+      "query": "恋恋笔记本",
+      "expected_titles": [
+        "恋恋笔记本"
+      ]
+    },
+    {
+      "qid": "L0235",
+      "movie_id": "4202982",
+      "title": "冰雪奇缘",
+      "query": "冰雪奇缘",
+      "expected_titles": [
+        "冰雪奇缘"
+      ]
+    },
+    {
+      "qid": "L0236",
+      "movie_id": "1304141",
+      "title": "黑客帝国2：重装上阵",
+      "query": "黑客帝国2：重装上阵",
+      "expected_titles": [
+        "黑客帝国2：重装上阵"
+      ]
+    },
+    {
+      "qid": "L0237",
+      "movie_id": "1292401",
+      "title": "真爱至上",
+      "query": "真爱至上",
+      "expected_titles": [
+        "真爱至上"
+      ]
+    },
+    {
+      "qid": "L0238",
+      "movie_id": "26374197",
+      "title": "蜘蛛侠：平行宇宙",
+      "query": "蜘蛛侠：平行宇宙",
+      "expected_titles": [
+        "蜘蛛侠：平行宇宙"
+      ]
+    },
+    {
+      "qid": "L0239",
+      "movie_id": "2222996",
+      "title": "步履不停",
+      "query": "步履不停",
+      "expected_titles": [
+        "步履不停"
+      ]
+    },
+    {
+      "qid": "L0240",
+      "movie_id": "1308767",
+      "title": "谍影重重2",
+      "query": "谍影重重2",
+      "expected_titles": [
+        "谍影重重2"
+      ]
+    },
+    {
+      "qid": "L0241",
+      "movie_id": "1307394",
+      "title": "千年女优",
+      "query": "千年女优",
+      "expected_titles": [
+        "千年女优"
+      ]
+    },
+    {
+      "qid": "L0242",
+      "movie_id": "26787574",
+      "title": "奇迹男孩",
+      "query": "奇迹男孩",
+      "expected_titles": [
+        "奇迹男孩"
+      ]
+    },
+    {
+      "qid": "L0243",
+      "movie_id": "1419936",
+      "title": "战争之王",
+      "query": "战争之王",
+      "expected_titles": [
+        "战争之王"
+      ]
+    },
+    {
+      "qid": "L0244",
+      "movie_id": "1291936",
+      "title": "攻壳机动队",
+      "query": "攻壳机动队",
+      "expected_titles": [
+        "攻壳机动队"
+      ]
+    },
+    {
+      "qid": "L0245",
+      "movie_id": "27113517",
+      "title": "血观音",
+      "query": "血观音",
+      "expected_titles": [
+        "血观音"
+      ]
+    },
+    {
+      "qid": "L0246",
+      "movie_id": "1428175",
+      "title": "血钻",
+      "query": "血钻",
+      "expected_titles": [
+        "血钻"
+      ]
+    },
+    {
+      "qid": "L0247",
+      "movie_id": "25977027",
+      "title": "小姐",
+      "query": "小姐",
+      "expected_titles": [
+        "小姐"
+      ]
+    },
+    {
+      "qid": "L0248",
+      "movie_id": "26615208",
+      "title": "隐藏人物",
+      "query": "隐藏人物",
+      "expected_titles": [
+        "隐藏人物"
+      ]
+    },
+    {
+      "qid": "L0249",
+      "movie_id": "1293964",
+      "title": "魂断蓝桥",
+      "query": "魂断蓝桥",
+      "expected_titles": [
+        "魂断蓝桥"
+      ]
+    },
+    {
+      "qid": "L0250",
+      "movie_id": "1304102",
+      "title": "谍影重重",
+      "query": "谍影重重",
+      "expected_titles": [
+        "谍影重重"
+      ]
+    }
+  ]
+}

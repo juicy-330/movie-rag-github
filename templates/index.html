@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电影问答 · 豆瓣 Top250 与新片增量</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="/">电影问答<span>{{brand_sub}}</span></a>
+    <nav><a href="/movies">电影库</a></nav>
+  </div>
+</header>
+
+<main>
+  <h1>问一部电影</h1>
+  <p class="lede">答案只依据资料库里的记录（豆瓣 Top250 主库 + 新片增量库）。资料中没有的信息，系统会明确拒答，而不是猜测；评分与排名以豆瓣为准。</p>
+
+  <div class="session-bar">
+    <span id="session-info">新会话 · 提问后自动积累上下文，可连续追问（如“那它的导演还拍过什么”）</span>
+    <button type="button" id="session-reset">清空会话</button>
+  </div>
+  <form class="ask-form" id="ask-form">
+    <label class="muted" for="q" style="font-size:0.86rem">你的问题</label>
+    <textarea id="q" name="question" rows="2" placeholder="例如：《肖申克的救赎》的评分是多少？" required></textarea>
+    <div class="ask-actions">
+      <button type="submit" class="primary" id="ask-btn">提问</button>
+      <span class="status" id="status">检索 5 条资料后作答</span>
+    </div>
+  </form>
+
+  <div class="examples" id="examples">
+    <button type="button" data-q="《肖申克的救赎》的评分是多少？">评分查询</button>
+    <button type="button" data-q="《千与千寻》的导演是谁？">导演查询</button>
+    <button type="button" data-q="《喜宴》的主要剧情是什么？">资料不足的问题</button>
+    <button type="button" data-q="《阿凡达》的票房是多少？">库外问题</button>
+    <button type="button" data-q="哪吒之魔童闹海的豆瓣评分是多少？">新片查询</button>
+    <button type="button" data-q="2025 年有什么好看的新片？">新片推荐</button>
+    <button type="button" data-q="哪吒之魔童闹海在豆瓣 Top250 排第几？">排名边界问题</button>
+    <button type="button" data-q="对比《肖申克的救赎》和《哪吒之魔童闹海》：评分、年份、类型各是什么？">双库对比</button>
+  </div>
+
+  <section id="result" hidden>
+    <div id="notices"></div>
+    <div class="panel" id="answer-panel">
+      <h2>答案</h2>
+      <p class="answer-text" id="answer"></p>
+    </div>
+    <div class="panel refusal" id="refusal-panel" hidden>
+      <h2>拒答</h2>
+      <p class="reason" id="refusal-reason"></p>
+      <p class="answer-text" id="refusal-answer"></p>
+    </div>
+    <div class="panel">
+      <h2>本次召回的资料</h2>
+      <ol class="sources" id="sources"></ol>
+      <p class="meta-line" id="meta"></p>
+    </div>
+  </section>
+
+  <p class="meta-line">{{snapshot}}</p>
+</main>
+
+<script src="/static/chat.js"></script>
+</body>
+</html>

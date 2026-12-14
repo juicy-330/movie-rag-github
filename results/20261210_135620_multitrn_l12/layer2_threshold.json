@@ -1,0 +1,450 @@
+{
+  "layer": 2,
+  "title": "min_similarity 阈值扫描",
+  "status": "executed",
+  "executed_at": "2026-12-10T13:57:10+08:00",
+  "config": {
+    "thresholds": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6
+    ],
+    "top_k": 5,
+    "fact_set": "fact_questions",
+    "summary_set": "retrieval_summary",
+    "oos_set": "oos_questions",
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "index": {
+      "built_at": "2026-12-10T12:45:14+08:00",
+      "rows": 250,
+      "embed_model": "BAAI/bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "index_type": "IndexFlatIP",
+      "data_sha256": "02408b1f7fffe84f",
+      "stats": {
+        "total": 250,
+        "with_summary": 135,
+        "with_rating": 250,
+        "with_year": 250,
+        "with_genres": 250,
+        "with_directors": 250,
+        "rating_min": 8.4,
+        "rating_max": 9.7,
+        "rating_avg": 8.945
+      }
+    }
+  },
+  "method": {
+    "true_hit": "目标影片是否出现在返回的 top_k 中",
+    "oos_leak": "域外问题是否至少返回 1 条结果（有返回即视为漏网，交给生成层判断）",
+    "two_true_sets": "事实题含片名偏易，短评题不含片名偏难，两套同时报告"
+  },
+  "curve": [
+    {
+      "threshold": 0.2,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 5.0,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 1.0,
+      "true_summary_avg_returned": 5.0,
+      "oos_n": 30,
+      "oos_leak_rate": 1.0,
+      "oos_avg_returned": 5.0
+    },
+    {
+      "threshold": 0.25,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 5.0,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 1.0,
+      "true_summary_avg_returned": 5.0,
+      "oos_n": 30,
+      "oos_leak_rate": 1.0,
+      "oos_avg_returned": 5.0
+    },
+    {
+      "threshold": 0.3,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 5.0,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 1.0,
+      "true_summary_avg_returned": 5.0,
+      "oos_n": 30,
+      "oos_leak_rate": 1.0,
+      "oos_avg_returned": 4.63
+    },
+    {
+      "threshold": 0.35,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 5.0,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 1.0,
+      "true_summary_avg_returned": 5.0,
+      "oos_n": 30,
+      "oos_leak_rate": 0.7,
+      "oos_avg_returned": 2.9
+    },
+    {
+      "threshold": 0.4,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 5.0,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 1.0,
+      "true_summary_avg_returned": 4.34,
+      "oos_n": 30,
+      "oos_leak_rate": 0.5,
+      "oos_avg_returned": 2.17
+    },
+    {
+      "threshold": 0.45,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 4.77,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 0.9481,
+      "true_summary_avg_returned": 2.53,
+      "oos_n": 30,
+      "oos_leak_rate": 0.3667,
+      "oos_avg_returned": 1.2
+    },
+    {
+      "threshold": 0.5,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 3.31,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 0.8222,
+      "true_summary_avg_returned": 1.16,
+      "oos_n": 30,
+      "oos_leak_rate": 0.2333,
+      "oos_avg_returned": 0.67
+    },
+    {
+      "threshold": 0.55,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 1.0,
+      "true_fact_avg_returned": 1.8,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 0.5778,
+      "true_summary_avg_returned": 0.66,
+      "oos_n": 30,
+      "oos_leak_rate": 0.1667,
+      "oos_avg_returned": 0.33
+    },
+    {
+      "threshold": 0.6,
+      "true_fact_n": 150,
+      "true_fact_hit_rate": 0.9933,
+      "true_fact_avg_returned": 1.26,
+      "true_summary_n": 135,
+      "true_summary_hit_rate": 0.3556,
+      "true_summary_avg_returned": 0.39,
+      "oos_n": 30,
+      "oos_leak_rate": 0.0667,
+      "oos_avg_returned": 0.13
+    }
+  ],
+  "recommendation": {
+    "criterion": "在 0.20-0.60 范围内不存在域外漏网率为 0 的档位；给出漏网率最低且短评命中最高的一档",
+    "threshold": null,
+    "lowest_leak_threshold": 0.6,
+    "lowest_leak_rate": 0.0667,
+    "true_summary_hit_rate_at_lowest_leak": 0.3556
+  },
+  "oos_leaked_examples": {
+    "0.20": [
+      {
+        "query": "怎么用 Python 读取 Excel 文件？",
+        "category": "non_movie",
+        "top1_title": "源代码",
+        "top1_similarity": 0.3121
+      },
+      {
+        "query": "上海明天会下雨吗？",
+        "category": "non_movie",
+        "top1_title": "雨中曲",
+        "top1_similarity": 0.4273
+      },
+      {
+        "query": "番茄炒蛋需要放多少盐？",
+        "category": "non_movie",
+        "top1_title": "无耻混蛋",
+        "top1_similarity": 0.3459
+      },
+      {
+        "query": "一元二次方程的求根公式是什么？",
+        "category": "non_movie",
+        "top1_title": "名侦探柯南：百万美元的五棱星",
+        "top1_similarity": 0.3231
+      },
+      {
+        "query": "如何提高睡眠质量？",
+        "category": "non_movie",
+        "top1_title": "穿条纹睡衣的男孩",
+        "top1_similarity": 0.4242
+      }
+    ],
+    "0.25": [
+      {
+        "query": "怎么用 Python 读取 Excel 文件？",
+        "category": "non_movie",
+        "top1_title": "源代码",
+        "top1_similarity": 0.3121
+      },
+      {
+        "query": "上海明天会下雨吗？",
+        "category": "non_movie",
+        "top1_title": "雨中曲",
+        "top1_similarity": 0.4273
+      },
+      {
+        "query": "番茄炒蛋需要放多少盐？",
+        "category": "non_movie",
+        "top1_title": "无耻混蛋",
+        "top1_similarity": 0.3459
+      },
+      {
+        "query": "一元二次方程的求根公式是什么？",
+        "category": "non_movie",
+        "top1_title": "名侦探柯南：百万美元的五棱星",
+        "top1_similarity": 0.3231
+      },
+      {
+        "query": "如何提高睡眠质量？",
+        "category": "non_movie",
+        "top1_title": "穿条纹睡衣的男孩",
+        "top1_similarity": 0.4242
+      }
+    ],
+    "0.30": [
+      {
+        "query": "怎么用 Python 读取 Excel 文件？",
+        "category": "non_movie",
+        "top1_title": "源代码",
+        "top1_similarity": 0.3121
+      },
+      {
+        "query": "上海明天会下雨吗？",
+        "category": "non_movie",
+        "top1_title": "雨中曲",
+        "top1_similarity": 0.4273
+      },
+      {
+        "query": "番茄炒蛋需要放多少盐？",
+        "category": "non_movie",
+        "top1_title": "无耻混蛋",
+        "top1_similarity": 0.3459
+      },
+      {
+        "query": "一元二次方程的求根公式是什么？",
+        "category": "non_movie",
+        "top1_title": "名侦探柯南：百万美元的五棱星",
+        "top1_similarity": 0.3231
+      },
+      {
+        "query": "如何提高睡眠质量？",
+        "category": "non_movie",
+        "top1_title": "穿条纹睡衣的男孩",
+        "top1_similarity": 0.4242
+      }
+    ],
+    "0.35": [
+      {
+        "query": "上海明天会下雨吗？",
+        "category": "non_movie",
+        "top1_title": "雨中曲",
+        "top1_similarity": 0.4273
+      },
+      {
+        "query": "如何提高睡眠质量？",
+        "category": "non_movie",
+        "top1_title": "穿条纹睡衣的男孩",
+        "top1_similarity": 0.4242
+      },
+      {
+        "query": "2026 年世界杯在哪个国家举办？",
+        "category": "non_movie",
+        "top1_title": "蚊子杯：最后一役",
+        "top1_similarity": 0.3857
+      },
+      {
+        "query": "推荐一款三千元以内的手机",
+        "category": "non_movie",
+        "top1_title": "千与千寻",
+        "top1_similarity": 0.4331
+      },
+      {
+        "query": "猫粮应该怎么挑选？",
+        "category": "non_movie",
+        "top1_title": "加菲猫家族",
+        "top1_similarity": 0.4527
+      }
+    ],
+    "0.40": [
+      {
+        "query": "上海明天会下雨吗？",
+        "category": "non_movie",
+        "top1_title": "雨中曲",
+        "top1_similarity": 0.4273
+      },
+      {
+        "query": "如何提高睡眠质量？",
+        "category": "non_movie",
+        "top1_title": "穿条纹睡衣的男孩",
+        "top1_similarity": 0.4242
+      },
+      {
+        "query": "推荐一款三千元以内的手机",
+        "category": "non_movie",
+        "top1_title": "千与千寻",
+        "top1_similarity": 0.4331
+      },
+      {
+        "query": "猫粮应该怎么挑选？",
+        "category": "non_movie",
+        "top1_title": "加菲猫家族",
+        "top1_similarity": 0.4527
+      },
+      {
+        "query": "《复仇者联盟4》的全球票房是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "复仇者联盟5",
+        "top1_similarity": 0.5924
+      }
+    ],
+    "0.45": [
+      {
+        "query": "猫粮应该怎么挑选？",
+        "category": "non_movie",
+        "top1_title": "加菲猫家族",
+        "top1_similarity": 0.4527
+      },
+      {
+        "query": "《复仇者联盟4》的全球票房是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "复仇者联盟5",
+        "top1_similarity": 0.5924
+      },
+      {
+        "query": "《流浪地球3》什么时候上映？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "银河护卫队3",
+        "top1_similarity": 0.5192
+      },
+      {
+        "query": "2025 年奥斯卡最佳影片是哪部？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "奥德赛",
+        "top1_similarity": 0.4939
+      },
+      {
+        "query": "《狂飙》的结局是什么？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "F1：狂飙飞车",
+        "top1_similarity": 0.4609
+      }
+    ],
+    "0.50": [
+      {
+        "query": "《复仇者联盟4》的全球票房是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "复仇者联盟5",
+        "top1_similarity": 0.5924
+      },
+      {
+        "query": "《流浪地球3》什么时候上映？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "银河护卫队3",
+        "top1_similarity": 0.5192
+      },
+      {
+        "query": "Netflix 最近有什么新剧推荐？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "火星救援",
+        "top1_similarity": 0.5328
+      },
+      {
+        "query": "《泰坦尼克号》的拍摄成本是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "泰坦尼克号",
+        "top1_similarity": 0.5767
+      },
+      {
+        "query": "《哪吒之魔童降世》的导演还拍过什么？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "哪吒之魔童闹海",
+        "top1_similarity": 0.6361
+      }
+    ],
+    "0.55": [
+      {
+        "query": "《复仇者联盟4》的全球票房是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "复仇者联盟5",
+        "top1_similarity": 0.5924
+      },
+      {
+        "query": "《泰坦尼克号》的拍摄成本是多少？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "泰坦尼克号",
+        "top1_similarity": 0.5767
+      },
+      {
+        "query": "《哪吒之魔童降世》的导演还拍过什么？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "哪吒之魔童闹海",
+        "top1_similarity": 0.6361
+      },
+      {
+        "query": "《哈利·波特》系列一共有几部？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "哈利·波特与密室",
+        "top1_similarity": 0.6265
+      },
+      {
+        "query": "漫威电影宇宙的观看顺序是什么？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "复仇者联盟5",
+        "top1_similarity": 0.576
+      }
+    ],
+    "0.60": [
+      {
+        "query": "《哪吒之魔童降世》的导演还拍过什么？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "哪吒之魔童闹海",
+        "top1_similarity": 0.6361
+      },
+      {
+        "query": "《哈利·波特》系列一共有几部？",
+        "category": "movie_out_of_corpus",
+        "top1_title": "哈利·波特与密室",
+        "top1_similarity": 0.6265
+      }
+    ]
+  },
+  "timings": {
+    "threshold_scan_s": 34.139,
+    "genre_scan_s": 0.3
+  },
+  "files": [
+    "layer2_threshold_curve.csv",
+    "layer2_threshold.json"
+  ]
+}

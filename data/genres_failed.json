@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T04:44:55+00:00",
+    "source_note": "桌面条目页返回反爬挑战页时，使用同一 subject id 的移动端公开数据接口；genres/year 均直接取自源数据，未做任何推测或补全。",
+    "total": 250,
+    "with_genres": 250,
+    "failed": 0,
+    "year_missing": 0
+  },
+  "year_missing": [],
+  "failed": []
+}

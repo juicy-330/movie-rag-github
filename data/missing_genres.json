@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T04:44:55+00:00",
+    "total": 250,
+    "with_genres": 250,
+    "missing_genres": 0,
+    "coverage": 1.0,
+    "note": "这里只列出 genres 为空的条目，字段均来自 movies.json 原值；未抓到的类型保持为空，没有推测。用 --ids 定向补齐时可直接复制 subject_id。"
+  },
+  "missing": []
+}

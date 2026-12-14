@@ -1,0 +1,14 @@
+{
+  "layer": 3,
+  "metrics": {
+    "generated": 150,
+    "format_ok_rate": 1.0,
+    "structured_output_rate": 1.0,
+    "voluntary_json_rate": null,
+    "retry_recovery_rate": null,
+    "citation_valid_rate": 1.0,
+    "unsupported_claim_rate": 0.06,
+    "retried": 0
+  },
+  "sample_size": 150
+}

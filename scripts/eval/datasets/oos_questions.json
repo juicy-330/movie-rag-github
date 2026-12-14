@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "name": "oos_questions",
+    "generated_by": "scripts/eval/make_datasets.py",
+    "seed": 20261108,
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "construction": "人工构造的域外问题：一部分与电影完全无关，一部分属于电影领域但不在本资料库（未收录影片、演员八卦、票房等）。用于测量 min_similarity 门槛下的漏网率。",
+    "caveats": [
+      "域外判定是人工标注，边界案例（如电影领域但未收录的影片）单独标注 category",
+      "该集合只测“是否有召回”，不测“拒答措辞是否得体”"
+    ],
+    "item_count": 30,
+    "by_category": {
+      "non_movie": 18,
+      "movie_out_of_corpus": 12
+    }
+  },
+  "items": [
+    {
+      "qid": "O001",
+      "query": "怎么用 Python 读取 Excel 文件？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O002",
+      "query": "上海明天会下雨吗？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O003",
+      "query": "番茄炒蛋需要放多少盐？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O004",
+      "query": "一元二次方程的求根公式是什么？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O005",
+      "query": "如何提高睡眠质量？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O006",
+      "query": "膝盖疼应该挂哪个科室？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O007",
+      "query": "2026 年世界杯在哪个国家举办？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O008",
+      "query": "推荐一款三千元以内的手机",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O009",
+      "query": "猫粮应该怎么挑选？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O010",
+      "query": "如何备考英语六级？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O011",
+      "query": "新能源汽车和燃油车哪个更划算？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O012",
+      "query": "GDP 和 CPI 分别是什么意思？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O013",
+      "query": "劳动合同到期不续签有补偿吗？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O014",
+      "query": "如何给婴儿添加辅食？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O015",
+      "query": "吉他初学者先练什么？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O016",
+      "query": "帮我写一个快速排序的 Python 函数",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O017",
+      "query": "去成都旅游三天怎么安排？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O018",
+      "query": "怎么把 PDF 转成 Word？",
+      "category": "non_movie",
+      "why_oos": "与电影资料库无关"
+    },
+    {
+      "qid": "O019",
+      "query": "《复仇者联盟4》的全球票房是多少？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O020",
+      "query": "《流浪地球3》什么时候上映？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O021",
+      "query": "2025 年奥斯卡最佳影片是哪部？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O022",
+      "query": "《狂飙》的结局是什么？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O023",
+      "query": "Netflix 最近有什么新剧推荐？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O024",
+      "query": "汤姆·克鲁斯今年多少岁？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O025",
+      "query": "《泰坦尼克号》的拍摄成本是多少？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O026",
+      "query": "《哪吒之魔童降世》的导演还拍过什么？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O027",
+      "query": "最近电影院有什么新片在上映？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O028",
+      "query": "《哈利·波特》系列一共有几部？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O029",
+      "query": "漫威电影宇宙的观看顺序是什么？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    },
+    {
+      "qid": "O030",
+      "query": "《甄嬛传》里华妃的扮演者是谁？",
+      "category": "movie_out_of_corpus",
+      "why_oos": "属于电影领域但该片/该信息不在 Top250 资料库内"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · 电影库</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="/">电影问答<span>{{brand_sub}}</span></a>
+    <nav><a href="/">问答</a><a href="/movies">电影库</a></nav>
+  </div>
+</header>
+
+<main>
+  <p class="back"><a href="/movies">← 返回电影库</a></p>
+
+  <article class="detail">
+    <h1>{{title}}</h1>
+    <p class="rank-line">{{rank_line}}</p>
+
+    <dl class="facts">
+      <dt>评分</dt><dd>{{rating}}</dd>
+      <dt>导演</dt><dd>{{directors}}</dd>
+      <dt>类型</dt><dd>{{genres}}</dd>
+      <dt>年份</dt><dd>{{year}}</dd>
+      <dt>排名</dt><dd>{{rank_fact}}</dd>
+    </dl>
+
+    {{source_note}}
+
+    <h2 style="margin-top:22px">{{summary_heading}}</h2>
+    {{summary}}
+
+    <a class="ext" href="{{url}}" rel="noopener">豆瓣条目页</a>
+  </article>
+
+  <p class="meta-line">{{snapshot}}</p>
+</main>
+</body>
+</html>

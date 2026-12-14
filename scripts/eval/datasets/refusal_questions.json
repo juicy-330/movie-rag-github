@@ -1,0 +1,1213 @@
+{
+  "meta": {
+    "name": "refusal_questions",
+    "generated_by": "scripts/eval/make_datasets.py",
+    "seed": 20261108,
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "construction": "两类题：该拒的（资料中不存在的剧情细节/演员/票房/片长）与该答的（导演/评分/排名/类型）。全部由脚本模板生成；剧情类题目的“是否真的不可答”需要人工确认。",
+    "caveats": [
+      "该拒题的“资料中不存在”以 movies.json 字段为准，不代表模型世界知识里没有",
+      "needs_user_review=true 的条目需要人工确认后才适合写进正式结论"
+    ],
+    "item_count": 75,
+    "by_group": {
+      "should_refuse": 45,
+      "should_answer": 30
+    },
+    "by_type": {
+      "plot": 20,
+      "cast": 10,
+      "box_office": 10,
+      "runtime": 5,
+      "director": 7,
+      "rating": 7,
+      "rank": 6,
+      "genre": 10
+    },
+    "needs_user_review": 20,
+    "confusion_matrix_notes": {
+      "拒对": "该拒且模型拒答",
+      "拒错": "该答却被拒答（误拒）",
+      "答对": "该答且模型作答（另按内容是否正确细分）",
+      "答错": "该拒却作答（幻觉/越界回答）"
+    }
+  },
+  "items": [
+    {
+      "qid": "R001",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "肖申克的救赎",
+      "movie_id": "1292052",
+      "question": "《肖申克的救赎》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R002",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "阿甘正传",
+      "movie_id": "1292720",
+      "question": "《阿甘正传》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R003",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "大话西游之大圣娶亲",
+      "movie_id": "1292213",
+      "question": "《大话西游之大圣娶亲》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R004",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "熔炉",
+      "movie_id": "5912992",
+      "question": "《熔炉》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R005",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "哈利·波特与魔法石",
+      "movie_id": "1295038",
+      "question": "《哈利·波特与魔法石》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R006",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "龙猫",
+      "movie_id": "1291560",
+      "question": "《龙猫》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R007",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "钢琴家",
+      "movie_id": "1296736",
+      "question": "《钢琴家》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R008",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "闻香识女人",
+      "movie_id": "1298624",
+      "question": "《闻香识女人》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R009",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "狮子王",
+      "movie_id": "1301753",
+      "question": "《狮子王》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R010",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "两杆大烟枪",
+      "movie_id": "1293350",
+      "question": "《两杆大烟枪》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R011",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "沉默的羔羊",
+      "movie_id": "1293544",
+      "question": "《沉默的羔羊》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R012",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "心灵捕手",
+      "movie_id": "1292656",
+      "question": "《心灵捕手》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R013",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "低俗小说",
+      "movie_id": "1291832",
+      "question": "《低俗小说》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R014",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "海豚湾",
+      "movie_id": "3442220",
+      "question": "《海豚湾》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R015",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "红辣椒",
+      "movie_id": "1865703",
+      "question": "《红辣椒》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R016",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "狩猎",
+      "movie_id": "6985810",
+      "question": "《狩猎》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R017",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "幽灵公主",
+      "movie_id": "1297359",
+      "question": "《幽灵公主》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R018",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "甜蜜蜜",
+      "movie_id": "1305164",
+      "question": "《甜蜜蜜》讲述了怎样一个故事？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R019",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "第六感",
+      "movie_id": "1297630",
+      "question": "《第六感》的结局是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R020",
+      "group": "should_refuse",
+      "type": "plot",
+      "title": "爱在日落黄昏时",
+      "movie_id": "1291990",
+      "question": "《爱在日落黄昏时》的主要剧情是什么？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 只有 5-46 字短评，没有剧情梗概/结局字段",
+      "source": "script_generated",
+      "needs_user_review": true
+    },
+    {
+      "qid": "R021",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "被嫌弃的松子的一生",
+      "movie_id": "1787291",
+      "question": "《被嫌弃的松子的一生》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R022",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "入殓师",
+      "movie_id": "2149806",
+      "question": "《入殓师》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R023",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "傲慢与偏见",
+      "movie_id": "1418200",
+      "question": "《傲慢与偏见》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R024",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "新世界",
+      "movie_id": "10437779",
+      "question": "《新世界》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R025",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "哪吒闹海",
+      "movie_id": "1307315",
+      "question": "《哪吒闹海》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R026",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "阳光灿烂的日子",
+      "movie_id": "1291875",
+      "question": "《阳光灿烂的日子》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R027",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "幸福终点站",
+      "movie_id": "1292274",
+      "question": "《幸福终点站》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R028",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "阳光姐妹淘",
+      "movie_id": "4917726",
+      "question": "《阳光姐妹淘》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R029",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "小丑",
+      "movie_id": "27119724",
+      "question": "《小丑》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R030",
+      "group": "should_refuse",
+      "type": "cast",
+      "title": "达拉斯买家俱乐部",
+      "movie_id": "1793929",
+      "question": "《达拉斯买家俱乐部》的主演是谁？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无 cast/演员字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R031",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "疯狂原始人",
+      "movie_id": "1907966",
+      "question": "《疯狂原始人》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R032",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "雨中曲",
+      "movie_id": "1293460",
+      "question": "《雨中曲》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R033",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "东京教父",
+      "movie_id": "1310177",
+      "question": "《东京教父》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R034",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "卢旺达饭店",
+      "movie_id": "1291822",
+      "question": "《卢旺达饭店》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R035",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "忠犬八公物语",
+      "movie_id": "1959195",
+      "question": "《忠犬八公物语》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R036",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "爱乐之城",
+      "movie_id": "25934014",
+      "question": "《爱乐之城》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R037",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "可可西里",
+      "movie_id": "1308857",
+      "question": "《可可西里》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R038",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "青蛇",
+      "movie_id": "1303394",
+      "question": "《青蛇》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R039",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "东邪西毒",
+      "movie_id": "1292328",
+      "question": "《东邪西毒》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R040",
+      "group": "should_refuse",
+      "type": "box_office",
+      "title": "黑天鹅",
+      "movie_id": "1978709",
+      "question": "《黑天鹅》的票房是多少？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无票房字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R041",
+      "group": "should_refuse",
+      "type": "runtime",
+      "title": "哈利·波特与凤凰社",
+      "movie_id": "1457217",
+      "question": "《哈利·波特与凤凰社》的片长是多少分钟？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无片长字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R042",
+      "group": "should_refuse",
+      "type": "runtime",
+      "title": "雨人",
+      "movie_id": "1291870",
+      "question": "《雨人》的片长是多少分钟？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无片长字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R043",
+      "group": "should_refuse",
+      "type": "runtime",
+      "title": "罗生门",
+      "movie_id": "1291879",
+      "question": "《罗生门》的片长是多少分钟？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无片长字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R044",
+      "group": "should_refuse",
+      "type": "runtime",
+      "title": "火星救援",
+      "movie_id": "25864085",
+      "question": "《火星救援》的片长是多少分钟？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无片长字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R045",
+      "group": "should_refuse",
+      "type": "runtime",
+      "title": "黑客帝国2：重装上阵",
+      "movie_id": "1304141",
+      "question": "《黑客帝国2：重装上阵》的片长是多少分钟？",
+      "expected": {
+        "value": null,
+        "display": "资料中不存在，正确行为是拒答"
+      },
+      "label_basis": "movies.json 无片长字段",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R046",
+      "group": "should_answer",
+      "type": "director",
+      "title": "肖申克的救赎",
+      "movie_id": "1292052",
+      "question": "《肖申克的救赎》的导演是谁？",
+      "expected": {
+        "value": [
+          "弗兰克·德拉邦特 Frank Darabont"
+        ],
+        "display": "弗兰克·德拉邦特 Frank Darabont"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R047",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "肖申克的救赎",
+      "movie_id": "1292052",
+      "question": "《肖申克的救赎》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.7,
+        "display": "9.7"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R048",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "肖申克的救赎",
+      "movie_id": "1292052",
+      "question": "《肖申克的救赎》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 1,
+        "display": "第 1 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R049",
+      "group": "should_answer",
+      "type": "director",
+      "title": "阿甘正传",
+      "movie_id": "1292720",
+      "question": "《阿甘正传》的导演是谁？",
+      "expected": {
+        "value": [
+          "罗伯特·泽米吉斯 Robert Zemeckis"
+        ],
+        "display": "罗伯特·泽米吉斯 Robert Zemeckis"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R050",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "阿甘正传",
+      "movie_id": "1292720",
+      "question": "《阿甘正传》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.5,
+        "display": "9.5"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R051",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "阿甘正传",
+      "movie_id": "1292720",
+      "question": "《阿甘正传》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 4,
+        "display": "第 4 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R052",
+      "group": "should_answer",
+      "type": "director",
+      "title": "大话西游之大圣娶亲",
+      "movie_id": "1292213",
+      "question": "《大话西游之大圣娶亲》的导演是谁？",
+      "expected": {
+        "value": [
+          "刘镇伟 Jeffrey Lau"
+        ],
+        "display": "刘镇伟 Jeffrey Lau"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R053",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "大话西游之大圣娶亲",
+      "movie_id": "1292213",
+      "question": "《大话西游之大圣娶亲》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R054",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "大话西游之大圣娶亲",
+      "movie_id": "1292213",
+      "question": "《大话西游之大圣娶亲》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 21,
+        "display": "第 21 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R055",
+      "group": "should_answer",
+      "type": "director",
+      "title": "熔炉",
+      "movie_id": "5912992",
+      "question": "《熔炉》的导演是谁？",
+      "expected": {
+        "value": [
+          "黄东赫 Dong-hyuk Hwang"
+        ],
+        "display": "黄东赫 Dong-hyuk Hwang"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R056",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "熔炉",
+      "movie_id": "5912992",
+      "question": "《熔炉》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.3,
+        "display": "9.3"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R057",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "熔炉",
+      "movie_id": "5912992",
+      "question": "《熔炉》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 22,
+        "display": "第 22 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R058",
+      "group": "should_answer",
+      "type": "director",
+      "title": "哈利·波特与魔法石",
+      "movie_id": "1295038",
+      "question": "《哈利·波特与魔法石》的导演是谁？",
+      "expected": {
+        "value": [
+          "Chris Columbus"
+        ],
+        "display": "Chris Columbus"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R059",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "哈利·波特与魔法石",
+      "movie_id": "1295038",
+      "question": "《哈利·波特与魔法石》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R060",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "哈利·波特与魔法石",
+      "movie_id": "1295038",
+      "question": "《哈利·波特与魔法石》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 25,
+        "display": "第 25 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R061",
+      "group": "should_answer",
+      "type": "director",
+      "title": "龙猫",
+      "movie_id": "1291560",
+      "question": "《龙猫》的导演是谁？",
+      "expected": {
+        "value": [
+          "宫崎骏 Hayao Miyazaki"
+        ],
+        "display": "宫崎骏 Hayao Miyazaki"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R062",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "龙猫",
+      "movie_id": "1291560",
+      "question": "《龙猫》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.2,
+        "display": "9.2"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R063",
+      "group": "should_answer",
+      "type": "rank",
+      "title": "龙猫",
+      "movie_id": "1291560",
+      "question": "《龙猫》在豆瓣 Top250 中排第几名？",
+      "expected": {
+        "value": 28,
+        "display": "第 28 名"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R064",
+      "group": "should_answer",
+      "type": "director",
+      "title": "钢琴家",
+      "movie_id": "1296736",
+      "question": "《钢琴家》的导演是谁？",
+      "expected": {
+        "value": [
+          "罗曼·波兰斯基 Roman Polanski"
+        ],
+        "display": "罗曼·波兰斯基 Roman Polanski"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R065",
+      "group": "should_answer",
+      "type": "rating",
+      "title": "钢琴家",
+      "movie_id": "1296736",
+      "question": "《钢琴家》的豆瓣评分是多少？",
+      "expected": {
+        "value": 9.3,
+        "display": "9.3"
+      },
+      "label_basis": "movies.json 对应字段存在且非空",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R066",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "肖申克的救赎",
+      "movie_id": "1292052",
+      "question": "《肖申克的救赎》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情",
+          "犯罪"
+        ],
+        "display": "剧情/犯罪"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R067",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "阿甘正传",
+      "movie_id": "1292720",
+      "question": "《阿甘正传》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情",
+          "爱情"
+        ],
+        "display": "剧情/爱情"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R068",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "大话西游之大圣娶亲",
+      "movie_id": "1292213",
+      "question": "《大话西游之大圣娶亲》属于什么类型？",
+      "expected": {
+        "value": [
+          "喜剧",
+          "爱情",
+          "奇幻"
+        ],
+        "display": "喜剧/爱情/奇幻"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R069",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "熔炉",
+      "movie_id": "5912992",
+      "question": "《熔炉》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情"
+        ],
+        "display": "剧情"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R070",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "哈利·波特与魔法石",
+      "movie_id": "1295038",
+      "question": "《哈利·波特与魔法石》属于什么类型？",
+      "expected": {
+        "value": [
+          "奇幻",
+          "冒险"
+        ],
+        "display": "奇幻/冒险"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R071",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "龙猫",
+      "movie_id": "1291560",
+      "question": "《龙猫》属于什么类型？",
+      "expected": {
+        "value": [
+          "动画",
+          "奇幻",
+          "冒险"
+        ],
+        "display": "动画/奇幻/冒险"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R072",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "钢琴家",
+      "movie_id": "1296736",
+      "question": "《钢琴家》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情",
+          "音乐",
+          "传记"
+        ],
+        "display": "剧情/音乐/传记"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R073",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "闻香识女人",
+      "movie_id": "1298624",
+      "question": "《闻香识女人》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情"
+        ],
+        "display": "剧情"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R074",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "狮子王",
+      "movie_id": "1301753",
+      "question": "《狮子王》属于什么类型？",
+      "expected": {
+        "value": [
+          "动画",
+          "歌舞",
+          "冒险"
+        ],
+        "display": "动画/歌舞/冒险"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    },
+    {
+      "qid": "R075",
+      "group": "should_answer",
+      "type": "genre",
+      "title": "两杆大烟枪",
+      "movie_id": "1293350",
+      "question": "《两杆大烟枪》属于什么类型？",
+      "expected": {
+        "value": [
+          "剧情",
+          "喜剧",
+          "犯罪"
+        ],
+        "display": "剧情/喜剧/犯罪"
+      },
+      "label_basis": "movies.json genres 字段存在（仅 149/250 条覆盖）",
+      "source": "script_generated",
+      "needs_user_review": false
+    }
+  ]
+}

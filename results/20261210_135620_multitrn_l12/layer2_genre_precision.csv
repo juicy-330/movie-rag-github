@@ -1,0 +1,11 @@
+﻿genre,query,top_k,eligible_corpus,returned,exact_match,exact_precision,loose_match,loose_precision,applied_filters,ignored_filters,baseline_returned,baseline_exact,baseline_exact_precision
+剧情,推荐几部剧情电影,10,185,10,10,1.0,10,1.0,"{'genres': ['剧情'], 'recommend_min_rating': 7.0}",[],10,6,0.6
+爱情,推荐几部爱情电影,10,55,10,10,1.0,10,1.0,"{'genres': ['爱情'], 'recommend_min_rating': 7.0}",[],10,8,0.8
+喜剧,推荐几部喜剧电影,10,54,10,10,1.0,10,1.0,"{'genres': ['喜剧'], 'recommend_min_rating': 7.0}",[],10,8,0.8
+动画,推荐几部动画电影,10,39,10,10,1.0,10,1.0,"{'genres': ['动画'], 'recommend_min_rating': 7.0}",[],10,7,0.7
+奇幻,推荐几部奇幻电影,10,37,10,10,1.0,10,1.0,"{'genres': ['奇幻'], 'recommend_min_rating': 7.0}",[],10,6,0.6
+冒险,推荐几部冒险电影,10,37,10,10,1.0,10,1.0,"{'genres': ['冒险'], 'recommend_min_rating': 7.0}",[],10,5,0.5
+动作,推荐几部动作电影,10,32,10,10,1.0,10,1.0,"{'genres': ['动作'], 'recommend_min_rating': 7.0}",[],10,6,0.6
+悬疑,推荐几部悬疑电影,10,32,10,10,1.0,10,1.0,"{'genres': ['悬疑'], 'recommend_min_rating': 7.0}",[],10,9,0.9
+犯罪,推荐几部犯罪电影,10,31,10,10,1.0,10,1.0,"{'genres': ['犯罪'], 'recommend_min_rating': 7.0}",[],10,7,0.7
+科幻,推荐几部科幻电影,10,26,10,10,1.0,10,1.0,"{'genres': ['科幻'], 'recommend_min_rating': 7.0}",[],10,10,1.0

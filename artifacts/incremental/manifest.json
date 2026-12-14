@@ -1,0 +1,27 @@
+{
+  "format_version": "1.0",
+  "built_at": "2026-12-08T20:38:29+08:00",
+  "dataset_kind": "incremental",
+  "data_path": ".\\data\\movies_incremental.json",
+  "data_sha256": "37c2164c493e0c05",
+  "rows": 102,
+  "with_year": 102,
+  "embed_model": "BAAI/bge-small-zh-v1.5",
+  "embed_dim": 512,
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "normalized": true,
+  "index_type": "IndexFlatIP",
+  "stats": {
+    "total": 102,
+    "with_summary": 102,
+    "with_rating": 93,
+    "with_year": 102,
+    "with_genres": 102,
+    "with_directors": 102,
+    "rating_min": 4.8,
+    "rating_max": 8.9,
+    "rating_avg": 7.194
+  },
+  "snapshot_at": "2026-12-08T20:35:50+08:00",
+  "rank_scope": null
+}

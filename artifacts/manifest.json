@@ -1,0 +1,25 @@
+{
+  "format_version": "1.0",
+  "built_at": "2026-12-10T12:45:14+08:00",
+  "dataset_kind": "main",
+  "data_path": ".\\data\\movies.json",
+  "data_sha256": "02408b1f7fffe84f",
+  "rows": 250,
+  "with_year": 250,
+  "embed_model": "BAAI/bge-small-zh-v1.5",
+  "embed_dim": 512,
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "normalized": true,
+  "index_type": "IndexFlatIP",
+  "stats": {
+    "total": 250,
+    "with_summary": 135,
+    "with_rating": 250,
+    "with_year": 250,
+    "with_genres": 250,
+    "with_directors": 250,
+    "rating_min": 8.4,
+    "rating_max": 9.7,
+    "rating_avg": 8.945
+  }
+}
