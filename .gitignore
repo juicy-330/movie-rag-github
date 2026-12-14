@@ -1,0 +1,44 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- 本项目的本地缓存与产物 ----------
+.cache/
+.sessions/
+*.log
+
+# ---------- 密钥与环境文件 ----------
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+config.local.*
+
+# ---------- 临时与备份文件 ----------
+*.tmp
+*.bak
+*_bak_*
+*.orig
+~$*
+*.zip
+
+# ---------- 编辑器 / 系统文件 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
