@@ -77,6 +77,12 @@ def _print_summary(results: dict[str, dict[str, Any]]) -> None:
             detail = f"拒对={cells['拒对']} 拒错={cells['拒错']} 答对={cells['答对']} 答错={cells['答错']}"
         elif key == "5" and status == "executed":
             detail = f"裸模型准确率={_pct(item['metrics']['accuracy'])}"
+        elif key == "7" and status == "executed":
+            m = item["metrics"]
+            detail = (
+                f"场景通过={_pct(m['scenario_pass_rate'])} 改写={_pct(m['rewrite_accuracy'])} "
+                f"答案={_pct(m['answer_accuracy'])} 引用={_pct(m['citation_accuracy'])}"
+            )
         elif status == "mock_selftest":
             detail = "mock 自检（数字仅验证链路，不能作为结论）"
         else:
@@ -100,9 +106,9 @@ def main() -> int:
     args = parser.parse_args()
 
     layers = [x.strip() for x in args.layers.split(",") if x.strip()]
-    unknown = [x for x in layers if x not in {"1", "2", "3", "4", "5"}]
+    unknown = [x for x in layers if x not in {"1", "2", "3", "4", "5", "7"}]
     if unknown:
-        print(f"未知的层：{unknown}，可选 1-5")
+        print(f"未知的层：{unknown}，可选 1-5 与 7")
         return 2
 
     ensure_datasets()
@@ -113,7 +119,7 @@ def main() -> int:
 
     settings = load_settings()
     need_engine = bool({"1", "2"} & set(layers)) or (
-        settings.has_api_key and bool({"3", "4", "5"} & set(layers))
+        settings.has_api_key and bool({"3", "4", "5", "7"} & set(layers))
     ) or (args.mock and bool({"3", "4"} & set(layers)))
     engine = None
     if need_engine:
@@ -130,6 +136,7 @@ def main() -> int:
     import run_layer3_fact
     import run_layer4_refusal
     import run_layer5_bare
+    import run_layer7_multiturn
 
     results: dict[str, dict[str, Any]] = {}
     timings: dict[str, Any] = {}
@@ -162,6 +169,11 @@ def main() -> int:
         )
         results["5"]["layer_wall_s"] = round(time.perf_counter() - t0, 3)
         timings["5"] = results["5"].get("timings", {})
+    if "7" in layers:
+        t0 = time.perf_counter()
+        results["7"] = run_layer7_multiturn.run(run_dir, engine=engine, limit=args.limit)
+        results["7"]["layer_wall_s"] = round(time.perf_counter() - t0, 3)
+        timings["7"] = results["7"].get("timings", {})
 
     engineering: dict[str, Any] = {}
     for key in ("3", "4"):

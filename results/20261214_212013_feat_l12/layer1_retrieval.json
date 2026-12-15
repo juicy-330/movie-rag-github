@@ -1,0 +1,109 @@
+{
+  "layer": 1,
+  "title": "检索准确率（Hit@1 / Hit@5 / MRR@5）",
+  "status": "executed",
+  "executed_at": "2026-12-14T21:20:31+08:00",
+  "config": {
+    "top_k": 5,
+    "min_similarity": 0.0,
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "embed_model": "BAAI/bge-small-zh-v1.5",
+    "index": {
+      "built_at": "2026-12-10T12:45:14+08:00",
+      "rows": 250,
+      "embed_model": "BAAI/bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "index_type": "IndexFlatIP",
+      "data_sha256": "02408b1f7fffe84f",
+      "stats": {
+        "total": 250,
+        "with_summary": 135,
+        "with_rating": 250,
+        "with_year": 250,
+        "with_genres": 250,
+        "with_directors": 250,
+        "rating_min": 8.4,
+        "rating_max": 9.7,
+        "rating_avg": 8.945
+      }
+    },
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "limit": null
+  },
+  "method": {
+    "ground_truth": "每部电影的片名就是它自己的答案（片名在 250 条中唯一）",
+    "lookup": "查询=片名；知识块以《片名》开头，存在答案泄漏，属于上界口径",
+    "summary": "查询=该片豆瓣短评且已剔除片名；只能靠语义召回，属于更严格口径",
+    "why_two_protocols": "只报片名查询会自证；只报短评查询又受弱标签拖累。两个口径分开报，不合并成单一数字",
+    "mrr": "MRR@5：命中排名取倒数，未命中记 0，再取平均"
+  },
+  "leakage_audit": {
+    "chunks_total": 250,
+    "chunks_containing_own_title": 250,
+    "note": "知识块文本由 build_chunk_text 生成，片名固定放在最前，因此片名查询必然容易命中"
+  },
+  "protocols": {
+    "lookup": {
+      "dataset": "retrieval_lookup",
+      "construction": "用 250 部电影的片名本身作为查询，答案即该片。片名在数据中唯一（无重复）。该口径存在答案泄漏：知识块文本以《片名》开头，Hit@1 接近 1 属于预期，只能证明“片名可被检索器定位”，不能证明语义泛化能力。",
+      "caveats": [
+        "片名即查询，属于上界口径，不能当作语义检索能力",
+        "250 条全部参与，不作抽样"
+      ],
+      "metrics": {
+        "n": 250,
+        "hit_at_1": 0.992,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.996,
+        "empty_result_rate": 0.0,
+        "top1_similarity_mean": 0.6487,
+        "top1_similarity_min": 0.5035,
+        "latency": {
+          "count": 250,
+          "mean_ms": 11.87,
+          "median_ms": 9.99,
+          "p95_ms": 17.64,
+          "max_ms": 244.34
+        }
+      }
+    },
+    "summary": {
+      "dataset": "retrieval_summary",
+      "construction": "用每部电影的豆瓣短评（不含片名）作为查询，答案仍是该片。查询里没有片名，只能靠短评语义召回，是比片名查询更严格的口径。局限：短评极短（5-46 字），部分是通用口号，属于弱标签，无法保证唯一指向。",
+      "caveats": [
+        "短评可能被多部电影共享相似语义，弱标签会导致指标偏低",
+        "115 条没有短评，无法进入该口径"
+      ],
+      "metrics": {
+        "n": 135,
+        "hit_at_1": 0.9259,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.9595,
+        "empty_result_rate": 0.0,
+        "top1_similarity_mean": 0.5733,
+        "top1_similarity_min": 0.4266,
+        "latency": {
+          "count": 135,
+          "mean_ms": 23.38,
+          "median_ms": 22.92,
+          "p95_ms": 31.53,
+          "max_ms": 68.11
+        }
+      }
+    }
+  },
+  "timings": {
+    "retrieval_s": 17.724,
+    "generation_s": 0.0,
+    "end_to_end_s": 17.724
+  },
+  "files": [
+    "layer1_retrieval.json",
+    "layer1_per_query.jsonl"
+  ]
+}

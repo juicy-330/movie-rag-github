@@ -1,0 +1,214 @@
+{
+  "layer": 2,
+  "title": "genres 过滤精确率",
+  "status": "executed",
+  "executed_at": "2026-12-14T21:21:14+08:00",
+  "config": {
+    "cases": 10,
+    "top_k_per_case": [
+      10
+    ],
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    }
+  },
+  "denominator_notes": "共 250 条，其中 149 条有 genres、101 条没有。没有类型的条目不可能通过任何 genres 过滤，因此过滤后的候选池上限是 149 条；精确率分母只统计“实际返回条数”，不把 101 条无类型条目算作分母之外的漏召回。",
+  "meta": {
+    "total_movies": 250,
+    "movies_with_genres": 250,
+    "movies_without_genres": 0
+  },
+  "method": {
+    "exact_match": "返回影片的 genres 中含过滤词（精确包含，用 movies.json 独立校验）",
+    "loose_match": "过滤实现使用 OR 包含语义，这里同样统计宽松口径，两者并报",
+    "baseline": "同一查询不加 genres 过滤的 top_k 结果，用于说明过滤带来的纯度变化"
+  },
+  "cases": [
+    {
+      "genre": "剧情",
+      "query": "推荐几部剧情电影",
+      "top_k": 10,
+      "eligible_corpus": 185,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['剧情'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 6,
+      "baseline_exact_precision": 0.6
+    },
+    {
+      "genre": "爱情",
+      "query": "推荐几部爱情电影",
+      "top_k": 10,
+      "eligible_corpus": 55,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['爱情'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 8,
+      "baseline_exact_precision": 0.8
+    },
+    {
+      "genre": "喜剧",
+      "query": "推荐几部喜剧电影",
+      "top_k": 10,
+      "eligible_corpus": 54,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['喜剧'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 8,
+      "baseline_exact_precision": 0.8
+    },
+    {
+      "genre": "动画",
+      "query": "推荐几部动画电影",
+      "top_k": 10,
+      "eligible_corpus": 39,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['动画'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 7,
+      "baseline_exact_precision": 0.7
+    },
+    {
+      "genre": "奇幻",
+      "query": "推荐几部奇幻电影",
+      "top_k": 10,
+      "eligible_corpus": 37,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['奇幻'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 6,
+      "baseline_exact_precision": 0.6
+    },
+    {
+      "genre": "冒险",
+      "query": "推荐几部冒险电影",
+      "top_k": 10,
+      "eligible_corpus": 37,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['冒险'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 5,
+      "baseline_exact_precision": 0.5
+    },
+    {
+      "genre": "动作",
+      "query": "推荐几部动作电影",
+      "top_k": 10,
+      "eligible_corpus": 32,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['动作'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 6,
+      "baseline_exact_precision": 0.6
+    },
+    {
+      "genre": "悬疑",
+      "query": "推荐几部悬疑电影",
+      "top_k": 10,
+      "eligible_corpus": 32,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['悬疑'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 9,
+      "baseline_exact_precision": 0.9
+    },
+    {
+      "genre": "犯罪",
+      "query": "推荐几部犯罪电影",
+      "top_k": 10,
+      "eligible_corpus": 31,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['犯罪'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 7,
+      "baseline_exact_precision": 0.7
+    },
+    {
+      "genre": "科幻",
+      "query": "推荐几部科幻电影",
+      "top_k": 10,
+      "eligible_corpus": 26,
+      "returned": 10,
+      "exact_match": 10,
+      "exact_precision": 1.0,
+      "loose_match": 10,
+      "loose_precision": 1.0,
+      "applied_filters": "{'genres': ['科幻'], 'recommend_min_rating': 7.0}",
+      "ignored_filters": "[]",
+      "baseline_returned": 10,
+      "baseline_exact": 10,
+      "baseline_exact_precision": 1.0
+    }
+  ],
+  "summary": {
+    "cases": 10,
+    "micro": {
+      "returned": 100,
+      "exact_match": 100,
+      "exact_precision": 1.0,
+      "loose_match": 100,
+      "loose_precision": 1.0
+    },
+    "baseline": {
+      "returned": 100,
+      "exact_match": 72,
+      "exact_precision": 0.72
+    },
+    "macro_exact_precision": 1.0,
+    "all_filters_applied": true
+  },
+  "timings": {
+    "genre_scan_s": 0.381
+  },
+  "files": [
+    "layer2_genre_precision.csv",
+    "layer2_genre_precision.json"
+  ]
+}

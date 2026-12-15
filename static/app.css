@@ -254,3 +254,42 @@ td.num { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
   font-size: 0.82rem;
 }
 .session-bar button:hover { background: #eef2f7; }
+
+/* 筛选栏与相似推荐 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 0.88rem;
+}
+.filter-bar label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.filter-bar input[type="number"] {
+  width: 78px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+.filter-bar input[type="number"]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.filter-bar .primary {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.filter-bar .primary:hover { filter: brightness(0.95); }
+.sort-row { margin-top: -8px; align-items: center; }
+.similar-block { margin-top: 26px; }
+.similar-block h2 { font-size: 1rem; }
+.similar { list-style: none; padding: 0; margin: 8px 0 0; }
+.similar li { padding: 9px 0; border-top: 1px solid var(--line); }
+.similar li:first-child { border-top: none; }

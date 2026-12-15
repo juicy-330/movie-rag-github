@@ -44,6 +44,14 @@ class FaissIndex:
         scores, positions = self._index.search(q, k)
         return scores[0], positions[0]
 
+    def vector(self, position: int) -> np.ndarray:
+        """取回第 position 条已入索引的向量（相似影片推荐用，避免重复编码）。"""
+        if not 0 <= int(position) < self.size:
+            raise IndexError(f"行号越界：{position}（索引共 {self.size} 条）")
+        out = np.empty(self.dim, dtype=np.float32)
+        self._index.reconstruct(int(position), out)
+        return out
+
     def save(self, path: str | Path) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

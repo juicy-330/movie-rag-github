@@ -16,15 +16,36 @@
 
 <main>
   <h1>电影库</h1>
-  <p class="lede">{{heading}}：共 {{count}} 条。点击片名查看详情。</p>
+  <p class="lede">{{heading}}：命中 {{count}} 条。点击片名查看详情。</p>
   <p class="note">{{note}}</p>
 
   <div class="tabs">
 {{tabs}}
   </div>
 
+  <form class="filter-bar" method="get" action="/movies">
+    {{hidden_source}}{{hidden_sort}}
+    <label>年份
+      <input type="number" name="year_from" value="{{val_year_from}}" placeholder="起" min="1880" max="2100">
+      <span class="muted">–</span>
+      <input type="number" name="year_to" value="{{val_year_to}}" placeholder="止" min="1880" max="2100">
+    </label>
+    <label>评分
+      <input type="number" name="rating_min" value="{{val_rating_min}}" placeholder="低" step="0.1" min="0" max="10">
+      <span class="muted">–</span>
+      <input type="number" name="rating_max" value="{{val_rating_max}}" placeholder="高" step="0.1" min="0" max="10">
+    </label>
+    <button type="submit" class="primary">筛选</button>
+    <a class="chip" href="{{reset_href}}">重置条件</a>
+  </form>
+
   <div class="chips">
 {{chips}}
+  </div>
+
+  <div class="chips sort-row">
+    <span class="muted">排序：</span>
+{{sort_links}}
   </div>
 
   <p class="count">{{count_line}}</p>
@@ -32,7 +53,7 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>排名</th><th>片名</th><th>评分</th><th>导演</th><th>类型</th></tr>
+        <tr><th>来源</th><th>排名</th><th>片名</th><th>评分</th><th>年份</th><th>类型</th><th>导演</th></tr>
       </thead>
       <tbody>
 {{rows}}

@@ -1,0 +1,92 @@
+{
+  "layer": 3,
+  "title": "事实题集准确率",
+  "status": "executed",
+  "mode": "real",
+  "executed_at": "2026-12-14T21:23:00+08:00",
+  "config": {
+    "top_k": 5,
+    "questions": 150,
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "index": {
+      "built_at": "2026-12-10T12:45:14+08:00",
+      "rows": 250,
+      "embed_model": "BAAI/bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "index_type": "IndexFlatIP",
+      "data_sha256": "02408b1f7fffe84f",
+      "stats": {
+        "total": 250,
+        "with_summary": 135,
+        "with_rating": 250,
+        "with_year": 250,
+        "with_genres": 250,
+        "with_directors": 250,
+        "rating_min": 8.4,
+        "rating_max": 9.7,
+        "rating_avg": 8.945
+      }
+    }
+  },
+  "grading": {
+    "rating": "数字精确匹配（9.7 不能写成 9.70 以外的值；答案中任一数字等于真实评分即算对）",
+    "rank": "从“第N名/排名N/TopN/N/250”提取整数，与真实排名精确匹配",
+    "director": "人名允许中英文包含匹配；多导演需全部出现"
+  },
+  "metrics": {
+    "n": 150,
+    "errors": 0,
+    "accuracy": 1.0,
+    "correct": 150,
+    "answered": 150,
+    "answered_accuracy": 1.0,
+    "refusal_rate": 0.0,
+    "retrieval_hit_rate": 1.0,
+    "per_type": {
+      "director": {
+        "n": 50,
+        "accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "rating": {
+        "n": 50,
+        "accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      },
+      "rank": {
+        "n": 50,
+        "accuracy": 1.0,
+        "retrieval_hit_rate": 1.0
+      }
+    }
+  },
+  "engineering_metrics": {
+    "generated": 150,
+    "format_ok_rate": 1.0,
+    "structured_output_rate": 1.0,
+    "voluntary_json_rate": null,
+    "retry_recovery_rate": null,
+    "citation_valid_rate": 1.0,
+    "unsupported_claim_rate": 0.06,
+    "retried": 0
+  },
+  "timings": {
+    "retrieval_s": 13.85,
+    "generation_s_approx": 57.062,
+    "end_to_end_s": 70.912
+  },
+  "timings_note": "retrieval_s 为单独召回探测耗时；end_to_end_s 为 engine.ask 总耗时（含内部召回）；generation_s_approx = e2e - retrieval",
+  "errors": [],
+  "files": [
+    "layer3_fact.json",
+    "layer3_fact_details.jsonl",
+    "layer3_engineering_metrics.json"
+  ]
+}

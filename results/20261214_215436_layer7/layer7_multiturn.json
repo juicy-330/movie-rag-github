@@ -1,0 +1,232 @@
+{
+  "layer": 7,
+  "title": "多轮追问评测",
+  "status": "executed",
+  "mode": "real",
+  "executed_at": "2026-12-14T21:55:13+08:00",
+  "config": {
+    "scenarios": 16,
+    "turns": 30,
+    "model": "deepseek-chat",
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "index": {
+      "built_at": "2026-12-10T12:45:14+08:00",
+      "rows": 250,
+      "embed_model": "BAAI/bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "index_type": "IndexFlatIP",
+      "data_sha256": "02408b1f7fffe84f",
+      "stats": {
+        "total": 250,
+        "with_summary": 135,
+        "with_rating": 250,
+        "with_year": 250,
+        "with_genres": 250,
+        "with_directors": 250,
+        "rating_min": 8.4,
+        "rating_max": 9.7,
+        "rating_avg": 8.945
+      }
+    },
+    "dataset_meta": {
+      "name": "multiturn_cases",
+      "version": "1.0",
+      "generated_by": "scripts/eval/build_multiturn_cases.py",
+      "data": {
+        "path": "data/movies.json + data/movies_incremental.json",
+        "note": "标准答案由真实记录取值；缺失字段为 null，不推测"
+      },
+      "n_scenarios": 16,
+      "n_turns": 30,
+      "by_category": {
+        "pronoun_resolution": 3,
+        "switch_film": 3,
+        "bare_pronoun_new_session": 2,
+        "topic_switch": 3,
+        "compare_followup": 3,
+        "oos_after_multiturn": 2
+      },
+      "grading_notes": "逐轮判分：改写正确（rewritten_query 含应有片名、不含应排除片名）；答案正确（年份/评分/名次/导演/类型/片名与真实记录一致）；引用正确（used_sources 对应的片名包含期望片名）；澄清正确（clarify=True 且 top_k=0，未检索）；拒答正确（refused=True）。derive_first_film 轮由评测器从上一轮答案里解析库内片名作为真值。",
+      "caveats": [
+        "改写正确与否以改写后的查询文本为准，不评价改写句式的自然度；",
+        "mt-005 同导演作品集合取自库内导演字段包含“宫崎骏”的条目，未覆盖库外作品；",
+        "答案正确率只对声明了答案期望的轮次计分，不把寒暄轮计入分母。"
+      ]
+    }
+  },
+  "metrics": {
+    "n_scenarios": 16,
+    "n_turns": 30,
+    "errors": 0,
+    "scenario_pass_rate": 1.0,
+    "turn_pass_rate": 1.0,
+    "rewrite_accuracy": 1.0,
+    "answer_accuracy": 1.0,
+    "citation_accuracy": 1.0,
+    "clarify_refusal_accuracy": 1.0,
+    "clarify_accuracy": 1.0,
+    "refusal_accuracy": 1.0,
+    "denominators": {
+      "rewrite": 14,
+      "answer": 21,
+      "cite": 21,
+      "clarify": 2,
+      "refuse": 2
+    },
+    "by_category": {
+      "bare_pronoun_new_session": {
+        "turns": 2,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 2,
+          "judged": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "answer": {
+          "n": 2,
+          "judged": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "cite": {
+          "n": 2,
+          "judged": 0,
+          "correct": 0,
+          "rate": null
+        }
+      },
+      "compare_followup": {
+        "turns": 6,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "answer": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        }
+      },
+      "oos_after_multiturn": {
+        "turns": 4,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 4,
+          "judged": 2,
+          "correct": 2,
+          "rate": 1.0
+        },
+        "answer": {
+          "n": 4,
+          "judged": 2,
+          "correct": 2,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 4,
+          "judged": 2,
+          "correct": 2,
+          "rate": 1.0
+        }
+      },
+      "pronoun_resolution": {
+        "turns": 6,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "answer": {
+          "n": 6,
+          "judged": 6,
+          "correct": 6,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 6,
+          "judged": 6,
+          "correct": 6,
+          "rate": 1.0
+        }
+      },
+      "switch_film": {
+        "turns": 6,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "answer": {
+          "n": 6,
+          "judged": 4,
+          "correct": 4,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 6,
+          "judged": 4,
+          "correct": 4,
+          "rate": 1.0
+        }
+      },
+      "topic_switch": {
+        "turns": 6,
+        "turn_pass_rate": 1.0,
+        "rewrite": {
+          "n": 6,
+          "judged": 3,
+          "correct": 3,
+          "rate": 1.0
+        },
+        "answer": {
+          "n": 6,
+          "judged": 6,
+          "correct": 6,
+          "rate": 1.0
+        },
+        "cite": {
+          "n": 6,
+          "judged": 6,
+          "correct": 6,
+          "rate": 1.0
+        }
+      }
+    },
+    "latency": {
+      "count": 30,
+      "mean_ms": 1248.0,
+      "median_ms": 714.5,
+      "p95_ms": 5642.0,
+      "max_ms": 13402.0
+    }
+  },
+  "timings": {
+    "layer_s": 37.443
+  },
+  "errors": [],
+  "files": [
+    "layer7_multiturn.json",
+    "layer7_multiturn_details.jsonl",
+    "layer7_multiturn_report.md"
+  ]
+}

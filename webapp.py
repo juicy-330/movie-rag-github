@@ -24,7 +24,7 @@ import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("MOVIERAG_LOCAL_ONLY", "1")
@@ -120,6 +120,214 @@ def hit_to_source(hit, index: int) -> dict:
     return data
 
 
+# ---------- 筛选浏览（纯结构化查询：不走向量、不调用大模型） ----------
+SOURCES = {"all", "main", "incremental"}
+SORTS = {"rank", "rating", "year"}
+DEFAULT_FILTERS = {
+    "source": "all",
+    "genre": "",
+    "year_from": None,
+    "year_to": None,
+    "rating_min": None,
+    "rating_max": None,
+    "sort": "rank",
+}
+
+
+def _first(query: dict, name: str, default: str = "") -> str:
+    return (query.get(name) or [default])[0].strip()
+
+
+def _to_int(value: str) -> int | None:
+    try:
+        return int(value) if value not in ("", None) else None
+    except ValueError:
+        return None
+
+
+def _to_float(value: str) -> float | None:
+    try:
+        return float(value) if value not in ("", None) else None
+    except ValueError:
+        return None
+
+
+def parse_filters(query: dict) -> dict:
+    """解析 URL 参数；非法值一律回退默认，保证页面不会因手改 URL 而 500。"""
+    source = _first(query, "source", "all")
+    sort = _first(query, "sort", "rank")
+    year_from, year_to = _to_int(_first(query, "year_from")), _to_int(_first(query, "year_to"))
+    rating_min, rating_max = _to_float(_first(query, "rating_min")), _to_float(_first(query, "rating_max"))
+    if year_from is not None and year_to is not None and year_from > year_to:
+        year_from, year_to = year_to, year_from
+    if rating_min is not None and rating_max is not None and rating_min > rating_max:
+        rating_min, rating_max = rating_max, rating_min
+    return {
+        "source": source if source in SOURCES else "all",
+        "genre": _first(query, "genre"),
+        "year_from": year_from,
+        "year_to": year_to,
+        "rating_min": rating_min,
+        "rating_max": rating_max,
+        "sort": sort if sort in SORTS else "rank",
+    }
+
+
+def filters_to_qs(filters: dict, **overrides) -> str:
+    """把筛选状态拼回查询串，用于 tab/chip/排序链接；空值不写入 URL。"""
+    merged = {**filters, **overrides}
+    params = []
+    for key in ("source", "genre", "year_from", "year_to", "rating_min", "rating_max", "sort"):
+        value = merged.get(key)
+        if value in (None, "", 0) and key not in {"source", "sort"}:
+            continue
+        if key == "source" and value == "all":
+            continue
+        if key == "sort" and value == "rank":
+            continue
+        params.append((key, value))
+    return ("?" + urlencode(params)) if params else ""
+
+
+def select_movies(filters: dict) -> tuple[list, dict]:
+    """按来源/类型/年份/评分筛选并排序，返回 (条目, 统计)。
+
+    评分口径：rating 为 None（未上映/暂无评分）的条目不会被当作 0 分，
+    在启用任何评分区间时一律排除，并单独计数，页面显式说明。
+    """
+    if filters["source"] == "main":
+        pool = [(m, "main") for m in ENGINE.movies]
+    elif filters["source"] == "incremental":
+        pool = [(m, "incremental") for m in ENGINE.incremental_movies]
+    else:
+        pool = [(m, "main") for m in ENGINE.movies]
+        pool += [(m, "incremental") for m in ENGINE.incremental_movies]
+
+    total = len(pool)
+    genre = filters["genre"]
+    year_from, year_to = filters["year_from"], filters["year_to"]
+    rating_min, rating_max = filters["rating_min"], filters["rating_max"]
+    rating_filter_on = rating_min is not None or rating_max is not None
+
+    kept: list[tuple] = []
+    no_rating_dropped = 0
+    no_year_dropped = 0
+    for movie, lib in pool:
+        if genre and not any(genre == g or genre in g or g in genre for g in movie.genres):
+            continue
+        if year_from is not None or year_to is not None:
+            if movie.year is None:
+                no_year_dropped += 1
+                continue
+            if year_from is not None and movie.year < year_from:
+                continue
+            if year_to is not None and movie.year > year_to:
+                continue
+        if rating_filter_on:
+            if movie.rating is None:
+                no_rating_dropped += 1
+                continue
+            if rating_min is not None and movie.rating < rating_min:
+                continue
+            if rating_max is not None and movie.rating > rating_max:
+                continue
+        kept.append((movie, lib))
+
+    sort = filters["sort"]
+    if sort == "rating":
+        kept.sort(key=lambda ml: (ml[0].rating if ml[0].rating is not None else -1.0, -ml[0].rank), reverse=True)
+    elif sort == "year":
+        kept.sort(key=lambda ml: (ml[0].year if ml[0].year is not None else -1, ml[0].rating or 0), reverse=True)
+    else:
+        # 排名排序：只有 Top250 有排名，增量库一律排在榜单之后，绝不混进排名序列
+        kept.sort(key=lambda ml: (
+            0 if ml[0].is_top250 else 1,
+            ml[0].rank if ml[0].is_top250 else 0,
+            -(ml[0].rating if ml[0].rating is not None else -1.0),
+        ))
+
+    main_count = sum(1 for _, lib in kept if lib == "main")
+    return kept, {
+        "total": total,
+        "main_count": main_count,
+        "inc_count": len(kept) - main_count,
+        "no_rating_dropped": no_rating_dropped,
+        "no_year_dropped": no_year_dropped,
+    }
+
+
+def similar_movies(movie, top_k: int = 5) -> list[dict]:
+    """跨双库向量最近邻（复用离线 embeddings + FAISS，不调用任何大模型）。
+
+    - 取该片在本库索引中的原始向量（IndexFlatIP.reconstruct，不重新编码）；
+    - 分别检索主库与增量库，按 movie_id 去重并排除影片自身；
+    - 两个库的 ID 映射各自独立（行号只在本 bundle 内有效），不交叉使用。
+    """
+    src_bundle = ENGINE.bundle if movie.is_top250 else ENGINE.incremental_bundle
+    if src_bundle is None:
+        return []
+    position = next((i for i, m in enumerate(src_bundle.movies) if m.movie_id == movie.movie_id), None)
+    if position is None:
+        return []
+    vector = src_bundle.store.vector(position)
+
+    candidates: dict[str, tuple[float, str, object]] = {}
+    for lib, bundle in (("main", ENGINE.bundle), ("incremental", ENGINE.incremental_bundle)):
+        if bundle is None or bundle.store.size == 0:
+            continue
+        scores, positions = bundle.store.search(vector, min(bundle.store.size, top_k * 4))
+        for score, pos in zip(scores, positions):
+            if pos < 0:
+                continue
+            cand = bundle.movies[int(pos)]
+            if cand.movie_id == movie.movie_id:
+                continue  # 排除影片自身
+            prev = candidates.get(cand.movie_id)
+            if prev is None or float(score) > prev[0]:
+                candidates[cand.movie_id] = (float(score), lib, cand)
+
+    ordered = sorted(candidates.values(), key=lambda t: t[0], reverse=True)[:top_k]
+    return [
+        {
+            "title": cand.title,
+            "year": cand.year,
+            "rating": cand.rating,
+            "genres": list(cand.genres),
+            "is_top250": cand.is_top250,
+            "rank": cand.rank if cand.is_top250 else None,
+            "href": href_for(cand.to_source()),
+            "similarity": round(score, 4),
+        }
+        for score, _lib, cand in ordered
+    ]
+
+
+def render_similar(movie) -> str:
+    items = similar_movies(movie)
+    if not items:
+        return (
+            '<h2>看过这部，还想看什么</h2>'
+            '<p class="note">索引中暂无可比对的相似影片。</p>'
+        )
+    rows = []
+    for item in items:
+        rating = f"{item['rating']:.1f}" if item["rating"] is not None else "暂无评分"
+        year = str(item["year"]) if item["year"] is not None else "年份未知"
+        genres = "、".join(item["genres"]) or "类型未知"
+        badge = source_badge(item)
+        rows.append(
+            f'<li><a href="{esc(item["href"])}">{esc(item["title"])}</a> {badge}'
+            f'<div class="src-meta">相似度 {item["similarity"]:.4f} · {esc(year)} · '
+            f'评分 {esc(rating)} · {esc(genres)}</div></li>'
+        )
+    return (
+        '<h2>看过这部，还想看什么</h2>'
+        '<p class="note">以下 5 部为 bge 向量余弦相似度最近邻（复用离线索引，'
+        "不调用大模型、非人工推荐），可跨主库与增量库。</p>"
+        f'<ol class="similar">{"".join(rows)}</ol>'
+    )
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "movie-rag-web/1.0"
 
@@ -175,6 +383,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_static(target)
             elif url.path == "/api/movies":
                 self.api_movies(url)
+            elif url.path == "/api/similar":
+                self.api_similar(url)
             elif url.path == "/health":
                 inc = ENGINE.incremental_bundle
                 self.send_json({
@@ -212,75 +422,114 @@ class Handler(BaseHTTPRequestHandler):
     # ---------- 页面 ----------
     def page_movies(self, url) -> None:
         query = parse_qs(url.query)
-        chosen = (query.get("genre") or [""])[0].strip()
-        source = (query.get("source") or ["top250"])[0].strip()
-        incremental = source == "incremental"
-        movies = ENGINE.incremental_movies if incremental else ENGINE.movies
-        total = len(movies)
+        filters = parse_filters(query)
+        kept, stats = select_movies(filters)
 
-        # 来源切换 tab：Top250 主库 / 新片增量库，两库分开展示，不混排
-        main_count = len(ENGINE.movies)
-        inc_count = len(ENGINE.incremental_movies)
+        main_total = len(ENGINE.movies)
+        inc_total = len(ENGINE.incremental_movies)
         tabs = [
-            f'<a class="tab{" on" if not incremental else ""}" href="/movies">豆瓣 Top250（{main_count}）</a>',
-            f'<a class="tab{" on" if incremental else ""}" href="/movies?source=incremental">新片增量（{inc_count}）</a>',
+            f'<a class="tab{" on" if filters["source"] == "all" else ""}" '
+            f'href="/movies{filters_to_qs(filters, source="all")}">全部（{main_total + inc_total}）</a>',
+            f'<a class="tab{" on" if filters["source"] == "main" else ""}" '
+            f'href="/movies{filters_to_qs(filters, source="main")}">豆瓣 Top250（{main_total}）</a>',
+            f'<a class="tab{" on" if filters["source"] == "incremental" else ""}" '
+            f'href="/movies{filters_to_qs(filters, source="incremental")}">新片增量（{inc_total}）</a>',
         ]
 
-        all_genres = sorted({g for m in movies for g in m.genres})
-        with_genres = sum(1 for m in movies if m.genres)
-        filtered = [m for m in movies if chosen and chosen in m.genres] if chosen else movies
-
-        chips = [f'<a class="chip{" on" if not chosen else ""}" href="/movies{"" if not incremental else "?source=incremental"}">全部 {len(filtered) if chosen else len(movies)}</a>']
+        pool = (
+            ENGINE.movies if filters["source"] == "main"
+            else ENGINE.incremental_movies if filters["source"] == "incremental"
+            else list(ENGINE.movies) + list(ENGINE.incremental_movies)
+        )
+        all_genres = sorted({g for m in pool for g in m.genres})
+        chips = [
+            f'<a class="chip{" on" if not filters["genre"] else ""}" '
+            f'href="/movies{filters_to_qs(filters, genre="")}">全部类型</a>'
+        ]
         for g in all_genres:
-            count = sum(1 for m in movies if g in m.genres)
-            on = " on" if g == chosen else ""
-            inc_q = "" if not incremental else "&source=incremental"
-            chips.append(f'<a class="chip{on}" href="/movies?genre={esc(g)}{inc_q}">{esc(g)} {count}</a>')
+            count = sum(1 for m in pool if g in m.genres or any(g in x for x in m.genres))
+            on = " on" if g == filters["genre"] else ""
+            chips.append(
+                f'<a class="chip{on}" href="/movies{filters_to_qs(filters, genre=g)}">{esc(g)} {count}</a>'
+            )
+
+        sort_links = []
+        for key, label in (("rank", "按排名"), ("rating", "按评分"), ("year", "按年份")):
+            on = " on" if filters["sort"] == key else ""
+            sort_links.append(
+                f'<a class="chip{on}" href="/movies{filters_to_qs(filters, sort=key)}">{label}</a>'
+            )
+
+        # 年份/评分输入框保持用户已填的值（非法值已回退，故用规范化后的值）
+        def val(key: str) -> str:
+            value = filters.get(key)
+            return "" if value is None else str(value)
 
         rows = []
-        for m in filtered:
-            genres = "、".join(m.genres) if m.genres else '<span class="muted">源数据无类型</span>'
-            directors = "、".join(m.directors) if m.directors else "源数据无导演"
-            rating = f"{m.rating:.1f}" if m.rating is not None else "—"
-            if incremental:
-                rank_cell = '<span class="muted">—</span>'
-                href = f"/movie/douban/{esc(m.source_id)}"
+        for movie, lib in kept:
+            genres = "、".join(movie.genres) if movie.genres else '<span class="muted">源数据无类型</span>'
+            directors = "、".join(movie.directors) if movie.directors else "源数据无导演"
+            rating = f"{movie.rating:.1f}" if movie.rating is not None else '<span class="muted">暂无评分</span>'
+            year = str(movie.year) if movie.year is not None else '<span class="muted">—</span>'
+            if lib == "main":
+                rank_cell = f"{movie.rank}"
+                href = f"/movie/{movie.rank}"
             else:
-                rank_cell = f"{m.rank}"
-                href = f"/movie/{m.rank}"
+                rank_cell = '<span class="muted">—</span>'
+                href = f"/movie/douban/{esc(movie.source_id)}"
+            badge = source_badge({"is_top250": lib == "main", "rank": movie.rank})
             rows.append(
-                f'<tr><td class="num">{rank_cell}</td>'
-                f'<td><a href="{href}">{esc(m.title)}</a></td>'
+                f'<tr><td>{badge}</td><td class="num">{rank_cell}</td>'
+                f'<td><a href="{href}">{esc(movie.title)}</a></td>'
                 f'<td class="num">{rating}</td>'
-                f'<td>{esc(directors)}</td><td>{genres}</td></tr>'
+                f'<td class="num">{year}</td><td>{genres}</td><td>{esc(directors)}</td></tr>'
             )
 
-        if incremental:
-            heading = f"新片增量（类型：{chosen}）" if chosen else "新片增量库"
-            note = (
-                f"增量库为人工种子快照（非实时全量），条目均为豆瓣非榜单影片，不参与 Top250 排名；"
-                f"类型字段覆盖 {with_genres}/{len(movies)} 条，其余缺类型，选择任一类型筛选时都不会出现。"
-            )
-            count_line = f"当前显示 {len(filtered)} / {total} 条，按年份倒序排序。"
-        else:
-            heading = f"类型：{chosen}" if chosen else "全部影片"
-            note = (
-                f"类型字段只覆盖 {with_genres}/{len(movies)} 条（{with_genres / len(movies) * 100:.1f}%）。"
-                f"其余 {len(movies) - with_genres} 条源数据缺类型，选择任一类型筛选时都不会出现；"
-                "这不是页面过滤遗漏。"
-            )
-            count_line = f"当前显示 {len(filtered)} / {total} 条，按排名排序。"
+        conds = []
+        if filters["genre"]:
+            conds.append(f"类型={filters['genre']}")
+        if filters["year_from"] is not None or filters["year_to"] is not None:
+            conds.append(f"年份 {filters['year_from'] or '不限'}–{filters['year_to'] or '不限'}")
+        if filters["rating_min"] is not None or filters["rating_max"] is not None:
+            conds.append(f"评分 {filters['rating_min'] if filters['rating_min'] is not None else '不限'}"
+                         f"–{filters['rating_max'] if filters['rating_max'] is not None else '不限'}")
+        heading = "、".join(conds) if conds else "全部影片"
+
+        notes = []
+        if stats["inc_count"] and filters["source"] != "incremental":
+            notes.append("增量库条目（非 Top250）不参与榜单排名，统一排在榜单之后")
+        if stats["no_rating_dropped"]:
+            notes.append(f"另有 {stats['no_rating_dropped']} 条因「暂无评分」被评分区间排除（不按 0 分处理）")
+        if stats["no_year_dropped"]:
+            notes.append(f"另有 {stats['no_year_dropped']} 条因缺年份被年份区间排除")
+        if not rows:
+            notes.append("没有符合当前筛选条件的影片，可放宽条件或点「全部类型」重置")
+        note = "；".join(notes) or "可按类型、年份、评分筛选，并按排名/评分/年份排序。"
+
+        count_line = (
+            f"命中 {len(kept)} 条 / 共 {stats['total']} 条"
+            f"（Top250 {stats['main_count']} 条，增量 {stats['inc_count']} 条）"
+        )
 
         self.send_html(render(
             "movies.html",
             tabs="\n".join(tabs),
             chips="\n".join(chips),
+            sort_links="\n".join(sort_links),
             rows="\n".join(rows),
-            count=str(len(filtered)),
-            total=str(total),
+            count=str(len(kept)),
+            total=str(stats["total"]),
             note=esc(note),
             count_line=esc(count_line),
             heading=esc(heading),
+            val_year_from=esc(val("year_from")),
+            val_year_to=esc(val("year_to")),
+            val_rating_min=esc(val("rating_min")),
+            val_rating_max=esc(val("rating_max")),
+            hidden_source=f'<input type="hidden" name="source" value="{esc(filters["source"])}">',
+            hidden_sort=f'<input type="hidden" name="sort" value="{esc(filters["sort"])}">',
+            reset_href=esc("/movies" + filters_to_qs(filters, genre="", year_from=None,
+                                                      year_to=None, rating_min=None, rating_max=None)),
         ))
 
     def page_movie(self, url) -> None:
@@ -317,6 +566,7 @@ class Handler(BaseHTTPRequestHandler):
             source_note="",
             summary_heading="豆瓣短评",
             summary=summary,
+            similar=render_similar(movie),
             url=esc(movie.url),
         ))
 
@@ -360,21 +610,43 @@ class Handler(BaseHTTPRequestHandler):
             source_note=note,
             summary_heading="豆瓣简介",
             summary=summary,
+            similar=render_similar(movie),
             url=esc(movie.url),
         ))
 
     def api_movies(self, url) -> None:
-        query = parse_qs(url.query)
-        genre = (query.get("genre") or [""])[0].strip()
-        source = (query.get("source") or ["top250"])[0].strip()
-        movies = ENGINE.incremental_movies if source == "incremental" else ENGINE.movies
-        if genre:
-            movies = [m for m in movies if genre in m.genres]
+        filters = parse_filters(parse_qs(url.query))
+        kept, stats = select_movies(filters)
         self.send_json({
-            "count": len(movies),
-            "genre": genre,
-            "source": source,
-            "items": [m.to_source() for m in movies],
+            "count": len(kept),
+            "filters": filters,
+            "stats": stats,
+            "items": [
+                {**movie.to_source(), "library": lib}
+                for movie, lib in kept
+            ],
+        })
+
+    def api_similar(self, url) -> None:
+        query = parse_qs(url.query)
+        movie_id = _first(query, "movie_id")
+        source = _first(query, "source", "")
+        if not movie_id:
+            self.send_json({"error": "缺少 movie_id 参数"}, 400)
+            return
+        pools = []
+        if source in ("", "main"):
+            pools.extend((m, "main") for m in ENGINE.movies)
+        if source in ("", "incremental"):
+            pools.extend((m, "incremental") for m in ENGINE.incremental_movies)
+        movie = next((m for m, _lib in pools if m.movie_id == movie_id or m.source_id == movie_id), None)
+        if movie is None:
+            self.send_json({"error": f"未找到影片：{movie_id}"}, 404)
+            return
+        self.send_json({
+            "movie": movie.to_source(),
+            "metric": "cosine_similarity（bge-small-zh-v1.5 文档向量，IndexFlatIP）",
+            "items": similar_movies(movie),
         })
 
     # ---------- 问答 ----------

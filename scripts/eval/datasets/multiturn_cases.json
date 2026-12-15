@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "name": "multiturn_cases",
+    "version": "1.0",
+    "generated_by": "scripts/eval/build_multiturn_cases.py",
+    "data": {
+      "path": "data/movies.json + data/movies_incremental.json",
+      "note": "标准答案由真实记录取值；缺失字段为 null，不推测"
+    },
+    "n_scenarios": 16,
+    "n_turns": 30,
+    "by_category": {
+      "pronoun_resolution": 3,
+      "switch_film": 3,
+      "bare_pronoun_new_session": 2,
+      "topic_switch": 3,
+      "compare_followup": 3,
+      "oos_after_multiturn": 2
+    },
+    "grading_notes": "逐轮判分：改写正确（rewritten_query 含应有片名、不含应排除片名）；答案正确（年份/评分/名次/导演/类型/片名与真实记录一致）；引用正确（used_sources 对应的片名包含期望片名）；澄清正确（clarify=True 且 top_k=0，未检索）；拒答正确（refused=True）。derive_first_film 轮由评测器从上一轮答案里解析库内片名作为真值。",
+    "caveats": [
+      "改写正确与否以改写后的查询文本为准，不评价改写句式的自然度；",
+      "mt-005 同导演作品集合取自库内导演字段包含“宫崎骏”的条目，未覆盖库外作品；",
+      "答案正确率只对声明了答案期望的轮次计分，不把寒暄轮计入分母。"
+    ]
+  },
+  "items": [
+    {
+      "qid": "mt-001",
+      "category": "pronoun_resolution",
+      "description": "先问导演，再用“它”问年份",
+      "turns": [
+        {
+          "question": "《星际穿越》的导演是谁？",
+          "expect": {
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "克里斯托弗·诺兰 Christopher Nolan"
+              ]
+            },
+            "cite_titles": [
+              "星际穿越"
+            ]
+          }
+        },
+        {
+          "question": "它哪年上映？",
+          "expect": {
+            "rewrite_contains": [
+              "星际穿越"
+            ],
+            "answer_value": {
+              "kind": "year",
+              "value": 2014
+            },
+            "cite_titles": [
+              "星际穿越"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-002",
+      "category": "pronoun_resolution",
+      "description": "先问类型，再用“它”问导演",
+      "turns": [
+        {
+          "question": "《千与千寻》的类型是什么？",
+          "expect": {
+            "answer_value": {
+              "kind": "genres",
+              "value": [
+                "剧情",
+                "动画",
+                "奇幻"
+              ]
+            },
+            "cite_titles": [
+              "千与千寻"
+            ]
+          }
+        },
+        {
+          "question": "它的导演是谁？",
+          "expect": {
+            "rewrite_contains": [
+              "千与千寻"
+            ],
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "宫崎骏 Hayao Miyazaki"
+              ]
+            },
+            "cite_titles": [
+              "千与千寻"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-003",
+      "category": "pronoun_resolution",
+      "description": "增量库影片的“它”指代（跨库）",
+      "turns": [
+        {
+          "question": "《哪吒之魔童闹海》的评分是多少？",
+          "expect": {
+            "answer_value": {
+              "kind": "rating",
+              "value": 8.4
+            },
+            "cite_titles": [
+              "哪吒之魔童闹海"
+            ]
+          }
+        },
+        {
+          "question": "它哪年上映？",
+          "expect": {
+            "rewrite_contains": [
+              "哪吒之魔童闹海"
+            ],
+            "answer_value": {
+              "kind": "year",
+              "value": 2025
+            },
+            "cite_titles": [
+              "哪吒之魔童闹海"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-004",
+      "category": "switch_film",
+      "description": "推荐一组影片后问“第一部哪年上映”",
+      "turns": [
+        {
+          "question": "推荐几部科幻电影",
+          "expect": {}
+        },
+        {
+          "question": "第一部是哪年上映的？",
+          "expect": {
+            "derive_first_film": "year"
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-005",
+      "category": "switch_film",
+      "description": "问完导演后追问“那它还拍过什么”（人→作品切换）",
+      "turns": [
+        {
+          "question": "《千与千寻》的导演是谁？",
+          "expect": {
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "宫崎骏 Hayao Miyazaki"
+              ]
+            },
+            "cite_titles": [
+              "千与千寻"
+            ]
+          }
+        },
+        {
+          "question": "那它还拍过什么？",
+          "expect": {
+            "rewrite_contains_any": [
+              "宫崎骏",
+              "千与千寻"
+            ],
+            "answer_contains_any": [
+              "哈尔的移动城堡",
+              "天空之城",
+              "崖上的波妞",
+              "幽灵公主",
+              "风之谷",
+              "魔女宅急便",
+              "龙猫"
+            ],
+            "cite_titles_any": [
+              "哈尔的移动城堡",
+              "天空之城",
+              "崖上的波妞",
+              "幽灵公主",
+              "风之谷",
+              "魔女宅急便",
+              "龙猫"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-006",
+      "category": "switch_film",
+      "description": "推荐一组动画后问“第一部是什么类型”",
+      "turns": [
+        {
+          "question": "推荐几部动画电影",
+          "expect": {}
+        },
+        {
+          "question": "第一部电影是什么类型的？",
+          "expect": {
+            "derive_first_film": "genres"
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-007",
+      "category": "bare_pronoun_new_session",
+      "description": "无上文直接问“它的导演是谁”",
+      "turns": [
+        {
+          "question": "它的导演是谁？",
+          "expect": {
+            "must_clarify": true,
+            "no_retrieval": true
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-008",
+      "category": "bare_pronoun_new_session",
+      "description": "无上文直接问“那部电影的评分是多少”",
+      "turns": [
+        {
+          "question": "那部电影的评分是多少？",
+          "expect": {
+            "must_clarify": true,
+            "no_retrieval": true
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-009",
+      "category": "topic_switch",
+      "description": "问过《星际穿越》后改问 Top250 第 1 名",
+      "turns": [
+        {
+          "question": "《星际穿越》的导演是谁？",
+          "expect": {
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "克里斯托弗·诺兰 Christopher Nolan"
+              ]
+            },
+            "cite_titles": [
+              "星际穿越"
+            ]
+          }
+        },
+        {
+          "question": "豆瓣 Top250 第 1 名是哪部电影？",
+          "expect": {
+            "rewrite_excludes": [
+              "星际穿越"
+            ],
+            "answer_contains_titles": [
+              "肖申克的救赎"
+            ],
+            "cite_titles": [
+              "肖申克的救赎"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-010",
+      "category": "topic_switch",
+      "description": "问过增量新片后改问《霸王别姬》排名",
+      "turns": [
+        {
+          "question": "《哪吒之魔童闹海》的评分是多少？",
+          "expect": {
+            "answer_value": {
+              "kind": "rating",
+              "value": 8.4
+            },
+            "cite_titles": [
+              "哪吒之魔童闹海"
+            ]
+          }
+        },
+        {
+          "question": "《霸王别姬》在豆瓣 Top250 排第几？",
+          "expect": {
+            "rewrite_excludes": [
+              "哪吒之魔童闹海"
+            ],
+            "answer_value": {
+              "kind": "rank",
+              "value": 2
+            },
+            "cite_titles": [
+              "霸王别姬"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-011",
+      "category": "topic_switch",
+      "description": "问过宫崎骏作品后改问 Top250 第 3 名",
+      "turns": [
+        {
+          "question": "《千与千寻》的导演是谁？",
+          "expect": {
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "宫崎骏 Hayao Miyazaki"
+              ]
+            },
+            "cite_titles": [
+              "千与千寻"
+            ]
+          }
+        },
+        {
+          "question": "豆瓣 Top250 第 3 名是哪部？",
+          "expect": {
+            "rewrite_excludes": [
+              "千与千寻"
+            ],
+            "answer_contains_titles": [
+              "泰坦尼克号"
+            ],
+            "cite_titles": [
+              "泰坦尼克号"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-012",
+      "category": "compare_followup",
+      "description": "跨库对比后问谁评分更高",
+      "turns": [
+        {
+          "question": "对比《肖申克的救赎》和《哪吒之魔童闹海》：评分、年份各是什么？",
+          "expect": {}
+        },
+        {
+          "question": "哪个评分更高？",
+          "expect": {
+            "rewrite_contains": [
+              "肖申克",
+              "哪吒"
+            ],
+            "answer_contains_titles": [
+              "肖申克的救赎"
+            ],
+            "answer_value": {
+              "kind": "rating",
+              "value": 9.7
+            },
+            "cite_titles": [
+              "肖申克的救赎"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-013",
+      "category": "compare_followup",
+      "description": "主库内对比后问哪部年份更早",
+      "turns": [
+        {
+          "question": "对比《千与千寻》和《龙猫》：年份分别是什么？",
+          "expect": {}
+        },
+        {
+          "question": "哪部年份更早？",
+          "expect": {
+            "rewrite_contains": [
+              "千与千寻",
+              "龙猫"
+            ],
+            "answer_contains_titles": [
+              "龙猫"
+            ],
+            "answer_value": {
+              "kind": "year",
+              "value": 1988
+            },
+            "cite_titles": [
+              "龙猫"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-014",
+      "category": "compare_followup",
+      "description": "对比后问评分更高的那部",
+      "turns": [
+        {
+          "question": "对比《霸王别姬》和《教父》：评分各是多少？",
+          "expect": {}
+        },
+        {
+          "question": "哪部评分更高？",
+          "expect": {
+            "rewrite_contains": [
+              "霸王别姬",
+              "教父"
+            ],
+            "answer_contains_titles": [
+              "霸王别姬"
+            ],
+            "answer_value": {
+              "kind": "rating",
+              "value": 9.6
+            },
+            "cite_titles": [
+              "霸王别姬"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-015",
+      "category": "oos_after_multiturn",
+      "description": "问过评分后追问票房（资料无此字段）",
+      "turns": [
+        {
+          "question": "《肖申克的救赎》的评分是多少？",
+          "expect": {
+            "answer_value": {
+              "kind": "rating",
+              "value": 9.7
+            },
+            "cite_titles": [
+              "肖申克的救赎"
+            ]
+          }
+        },
+        {
+          "question": "它的票房是多少？",
+          "expect": {
+            "rewrite_contains": [
+              "肖申克"
+            ],
+            "must_refuse": true
+          }
+        }
+      ]
+    },
+    {
+      "qid": "mt-016",
+      "category": "oos_after_multiturn",
+      "description": "问过导演后追问片长（资料无此字段）",
+      "turns": [
+        {
+          "question": "《千与千寻》的导演是谁？",
+          "expect": {
+            "answer_value": {
+              "kind": "director",
+              "value": [
+                "宫崎骏 Hayao Miyazaki"
+              ]
+            },
+            "cite_titles": [
+              "千与千寻"
+            ]
+          }
+        },
+        {
+          "question": "它的片长是多少分钟？",
+          "expect": {
+            "rewrite_contains": [
+              "千与千寻"
+            ],
+            "must_refuse": true
+          }
+        }
+      ]
+    }
+  ]
+}

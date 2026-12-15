@@ -1,0 +1,146 @@
+{
+  "suite": "movie-rag eval",
+  "run_id": "20261214_212135_feat_l3",
+  "started_at": "2026-12-14T21:23:00+08:00",
+  "wall_s": 84.953,
+  "python": "3.13.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cwd": ".",
+  "mock": false,
+  "api_key_present": true,
+  "layers_requested": [
+    "3"
+  ],
+  "settings": {
+    "embed_model": "BAAI/bge-small-zh-v1.5",
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "top_k": 5,
+    "chat_model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "api_key_present": true
+  },
+  "data": {
+    "path": "data\\movies.json",
+    "sha256_16": "02408b1f7fffe84f",
+    "bytes": 102260
+  },
+  "index": {
+    "built_at": "2026-12-10T12:45:14+08:00",
+    "rows": 250,
+    "embed_model": "BAAI/bge-small-zh-v1.5",
+    "embed_dim": 512,
+    "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+    "index_type": "IndexFlatIP",
+    "data_sha256": "02408b1f7fffe84f",
+    "stats": {
+      "total": 250,
+      "with_summary": 135,
+      "with_rating": 250,
+      "with_year": 250,
+      "with_genres": 250,
+      "with_directors": 250,
+      "rating_min": 8.4,
+      "rating_max": 9.7,
+      "rating_avg": 8.945
+    }
+  },
+  "timings": {
+    "3": {
+      "retrieval_s": 13.85,
+      "generation_s_approx": 57.062,
+      "end_to_end_s": 70.912,
+      "layer_s": 84.767
+    }
+  },
+  "layers": {
+    "3": {
+      "layer": 3,
+      "status": "executed",
+      "metrics": {
+        "n": 150,
+        "errors": 0,
+        "accuracy": 1.0,
+        "correct": 150,
+        "answered": 150,
+        "answered_accuracy": 1.0,
+        "refusal_rate": 0.0,
+        "retrieval_hit_rate": 1.0,
+        "per_type": {
+          "director": {
+            "n": 50,
+            "accuracy": 1.0,
+            "retrieval_hit_rate": 1.0
+          },
+          "rating": {
+            "n": 50,
+            "accuracy": 1.0,
+            "retrieval_hit_rate": 1.0
+          },
+          "rank": {
+            "n": 50,
+            "accuracy": 1.0,
+            "retrieval_hit_rate": 1.0
+          }
+        }
+      },
+      "engineering_metrics": {
+        "generated": 150,
+        "format_ok_rate": 1.0,
+        "structured_output_rate": 1.0,
+        "voluntary_json_rate": null,
+        "retry_recovery_rate": null,
+        "citation_valid_rate": 1.0,
+        "unsupported_claim_rate": 0.06,
+        "retried": 0
+      },
+      "timings": {
+        "retrieval_s": 13.85,
+        "generation_s_approx": 57.062,
+        "end_to_end_s": 70.912,
+        "layer_s": 84.767
+      },
+      "files": [
+        "layer3_fact.json",
+        "layer3_fact_details.jsonl",
+        "layer3_engineering_metrics.json"
+      ],
+      "layer_wall_s": 84.774
+    }
+  },
+  "engineering_metrics": {
+    "status": "executed",
+    "layers": {
+      "3": {
+        "generated": 150,
+        "format_ok_rate": 1.0,
+        "structured_output_rate": 1.0,
+        "voluntary_json_rate": null,
+        "retry_recovery_rate": null,
+        "citation_valid_rate": 1.0,
+        "unsupported_claim_rate": 0.06,
+        "retried": 0
+      }
+    },
+    "metrics": {
+      "format_ok_rate": 1.0,
+      "retry_recovery_rate": null,
+      "citation_valid_rate": 1.0,
+      "unsupported_claim_rate": 0.06
+    },
+    "sample_size": 150,
+    "note": "各层分别计算后按层做等权平均；sample_size 为真实调用过模型的问题总数"
+  },
+  "files": [
+    "engineering_metrics_all.json",
+    "layer3_engineering_metrics.json",
+    "layer3_fact.json",
+    "layer3_fact_details.jsonl",
+    "manifest.json"
+  ],
+  "notes": [
+    "第 1/2 层不调用模型，数字来自真实检索执行",
+    "第 3/4/5 层未配置 Key 时 status=not_executed，metrics=null",
+    "mock 模式下的数字只用于验证判分与链路，不能作为模型能力结论",
+    "数据集由 scripts/eval/make_datasets.py 从 data/movies.json 确定性生成，数据文件只读"
+  ]
+}

@@ -1,76 +1,6 @@
 # 电影知识问答与推荐助手 · RAG 核心
 
-核心是后端模型层：数据 → 向量 → FAISS 索引 → 检索（含元数据过滤）→ 受限 prompt → DeepSeek 生成 → 带出处的结构化输出。仓库同时附带可直接运行的网页前端（`webapp.py` + `templates/` + `static/`，仅用 Python 标准库，无前端构建），核心模块也可以直接 `import`。
-
----
-
-## 零、快速开始（Web 界面）
-
-### 0.1 安装依赖
-
-```bash
-python -m venv .venv
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
-# Linux / macOS:      source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-`requirements.txt` 只有四个包：`sentence-transformers`（内含 torch）、`faiss-cpu`、`numpy`、`requests`。网页层用标准库 `http.server`，**不需要 Flask/FastAPI**。
-
-### 0.2 准备数据
-
-数据与索引已随仓库提供，**开箱即用**：
-
-- `data/movies.json`：主库 250 条（豆瓣 Top250 快照）
-- `data/movies_incremental.json`：增量库 102 条（豆瓣非榜单新片）
-- `artifacts/`、`artifacts/incremental/`：已构建好的 FAISS 索引与向量，可直接加载
-
-只有在**改动了 `data/` 里的数据**或**更换向量模型**时才需要重建：
-
-```bash
-python scripts/build_index.py --force                     # 重建主库索引
-python scripts/build_index.py --kind incremental --force   # 重建增量库索引
-```
-
-- 首次构建/首次启动会下载向量模型 `BAAI/bge-small-zh-v1.5`（约 95MB）；国内可先设镜像 `$env:HF_ENDPOINT="https://hf-mirror.com"`，下载一次后走本地缓存。
-- 生成答案需要 API Key（可选）：`$env:DEEPSEEK_API_KEY="sk-..."`（Linux/macOS 用 `export`）。**没有 Key 也能启动**，页面会展示召回的原始资料并提示未执行生成。
-
-### 0.3 启动
-
-```bash
-python webapp.py --port 8010
-```
-
-启动日志会打印主库/增量库条数、资料快照日期和 Key 是否已配置；无 Key 时显示「仅检索模式」。
-
-### 0.4 打开浏览器
-
-访问 http://127.0.0.1:8010/ ，首页即问答页。
-
-健康检查：http://127.0.0.1:8010/health ，返回形如
-
-```json
-{"ok": true, "rows": 250, "incremental_rows": 102, "incremental_available": true}
-```
-
-`incremental_available=false` 表示增量索引缺失、已自动降级为主库（不影响问答）。
-
-### 0.5 支持哪些功能
-
-| 功能 | 入口 | 说明 |
-|---|---|---|
-| 检索问答（带出处） | `/` 问答页 | 答案正文 `[n]` 角标对应右侧来源列表，可点进详情 |
-| 多轮追问 | `/` 问答页 | 同一会话保留最近 6 轮上下文，超限自动丢弃最早轮次 |
-| 电影库浏览 / 按类型筛选 | `/movies` | Top250 主库与新片增量库分 tab，互不混排 |
-| 电影详情 | `/movie/{rank}`、`/movie/douban/{id}` | 增量条目显式标注「非Top250，无榜单排名」 |
-| JSON 接口 | `GET /api/movies`、`POST /api/ask` | 返回结构化字段，前端可直接接入 |
-| 检索过滤 | `POST /api/ask` 的 `filters` | `min_rating` / `max_rating` / `rank_max` / `year_range` / `genres` |
-| 健康检查 | `GET /health` | 条数与增量库可用性 |
-| 命令行问答 | `python demo_cli.py` | 交互模式与单问模式，见第八节 |
-| 输出护栏 | `movie_rag/guardrails.py` | JSON 契约、一次重试、引用越界检测 |
-| 资料不足拒答 | 问答页 | 召回为空或相似度不足时拒答，不编造 |
-
-> 没有 API Key 时，问答页只做「检索」不做「生成」：会列出命中的资料与相似度，并明确提示生成环节未执行。
+只做后端模型层：数据 → 向量 → FAISS 索引 → 检索（含元数据过滤）→ 受限 prompt → DeepSeek 生成 → 带出处的结构化输出。网页前端自行接入，核心可直接 `import`。
 
 ---
 
@@ -334,18 +264,9 @@ movie-rag/
 │  ├─ faiss.index           IndexFlatIP
 │  └─ manifest.json         模型名/维度/条数/时间/数据哈希（指纹校验用）
 ├─ artifacts/incremental/   增量库索引产物（结构与主库相同，独立目录，主库不受影响）
-├─ webapp.py                网页服务（标准库 http.server）：问答页 / 电影库 / 详情页 / JSON 接口 / health
-├─ templates/               服务端模板：index.html（问答）、movies.html、movie.html、404.html
-├─ static/                  前端资源：app.css、chat.js（无 CDN、无构建）
-├─ results/                 评测输出（只保留最新一轮，见下方说明）
-├─ scripts/eval/            分层评测脚本与数据集（检索/阈值/事实/拒答/对比）
-├─ scripts/ragas/           可选的 RAGAS 导出与评测脚本（额外依赖见 requirements-ragas.txt）
-├─ requirements.txt         运行依赖（sentence-transformers / faiss-cpu / numpy / requests）
-├─ .gitignore
+├─ requirements.txt
 └─ README.md
 ```
-
-> **关于 `results/`**：仓库只保留最新一轮评测输出（`20261210_135620_multitrn_l12`、`20261210_135711_multitrn_l3`、`20261210_140109_layer6`），更早轮次的原始日志未随仓库分发，以免仓库体积与文件数膨胀。各轮次的指标结论已写在第四节与第五节。
 
 ---
 
@@ -416,6 +337,36 @@ engine.ask("泰坦尼克号的导演是谁", top_k=3)                       # �
 ```json
 { "星际穿越": { "year": 2014, "genres": ["科幻", "冒险"] } }
 ```
+
+---
+
+## 七B、网页结构化功能（筛选浏览 / 相似影片）
+
+这两块都是**纯结构化/纯向量**能力：不调用大模型、不消耗 API Key，无 Key 也能用。
+
+### 1）筛选浏览页 `/movies`
+
+按来源、类型、年份区间、评分区间筛选，并按排名/评分/年份排序；全部条件同步在 URL 上，刷新或分享链接后状态不丢。
+
+| 参数 | 取值 | 说明 |
+|---|---|---|
+| `source` | `all`（默认）/ `main` / `incremental` | `all` 同时含主库 250 条与增量 102 条 |
+| `genre` | 类型词，如 `动画` | 对 `genres` 做包含匹配 |
+| `year_from` / `year_to` | 整数年份 | 缺年份的条目在该条件生效时被排除 |
+| `rating_min` / `rating_max` | 0–10 小数 | **`rating=null`（未上映/暂无评分）不按 0 分处理**，一律排除并单独计数提示 |
+| `sort` | `rank`（默认）/ `rating` / `year` | `rank` 排序时增量库条目统一排在榜单之后，不混入排名序列 |
+
+- 结果表含「来源」列：主库显示「豆瓣Top250 第N名」，增量库显示「豆瓣条目（非Top250）」。
+- 页面显示「命中 X 条 / 共 Y 条（Top250 m 条，增量 n 条）」，空结果给出明确提示。
+- JSON：`GET /api/movies?source=&genre=&year_from=&year_to=&rating_min=&rating_max=&sort=`，返回 `count / filters / stats / items`。
+
+### 2）相似影片推荐（详情页「看过这部，还想看什么」）
+
+- 详情页（`/movie/{rank}` 与 `/movie/douban/{id}`）底部展示 5 部相似影片，**跨主库与增量库**检索。
+- 复现方式：取该片在本库 FAISS 索引中的原始向量（`IndexFlatIP.reconstruct`，不重新编码），分别检索两个库，按 `movie_id` 去重并排除影片自身。
+- 每个条目展示片名、年份、评分、来源徽标与**余弦相似度数值**；说明文字明确标注「向量相似度最近邻，非人工推荐」。
+- 两个库的 ID 映射各自独立（FAISS 行号只在所属 bundle 内有效），不交叉使用。
+- JSON：`GET /api/similar?movie_id=<id>&source=main|incremental`，返回 `movie / metric / items[]`；未找到返回 404。
 
 ---
 

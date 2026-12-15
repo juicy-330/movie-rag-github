@@ -1,0 +1,126 @@
+{
+  "layer": 6,
+  "title": "对比题评测",
+  "status": "executed",
+  "mode": "real",
+  "executed_at": "2026-12-14T21:23:43+08:00",
+  "config": {
+    "questions": 15,
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "data": {
+      "path": "data\\movies.json",
+      "sha256_16": "02408b1f7fffe84f",
+      "bytes": 102260
+    },
+    "index": {
+      "built_at": "2026-12-10T12:45:14+08:00",
+      "rows": 250,
+      "embed_model": "BAAI/bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "index_type": "IndexFlatIP",
+      "data_sha256": "02408b1f7fffe84f",
+      "stats": {
+        "total": 250,
+        "with_summary": 135,
+        "with_rating": 250,
+        "with_year": 250,
+        "with_genres": 250,
+        "with_directors": 250,
+        "rating_min": 8.4,
+        "rating_max": 9.7,
+        "rating_avg": 8.945
+      }
+    },
+    "dataset_meta": {
+      "name": "compare_cases",
+      "version": "1.0",
+      "generated_at": "2026-12-09T17:30:17+08:00",
+      "n": 15,
+      "by_category": {
+        "main_main": 3,
+        "cross": 3,
+        "inc_inc": 2,
+        "one_missing": 2,
+        "mixed_lang": 2,
+        "rank_mix": 2,
+        "both_missing": 1
+      },
+      "ground_truth_sources": [
+        "data/movies.json（经 movie_rag.data.load_movies 规范化）",
+        "data/movies_incremental.json（经 movie_rag.data.load_incremental_movies）"
+      ],
+      "grading_notes": "五项指标：双片命中率（库内目标片都进上下文）、字段正确（评分精确匹配/年份整数匹配/类型全含；null 字段要求“暂无”）、来源口径（增量片句子不得出现名次陈述，除非声明不在 Top250）、路由与 comparison 标记、拒答正确（该拒的拒、不该拒的不拒）；库外片另查 missing_film_handling（答案点名缺片并声明资料不含）。",
+      "structural_notes": [
+        "英文原名对主库的路由依赖 original_title 字段：该字段通过 scripts/fetch_original_titles.py 按豆瓣 subject id 抓取后合并（真实原名，未做翻译音译；豆瓣未提供或与中文片名相同的记 null，清单见 data/original_titles_missing.json）。主库索引已随字段合并重建；知识块文本不包含 original_title（中文片名已唯一确定条目，路由匹配在内存 Movie 层完成）。",
+        "子串误命中（阿凡达5 ⊃ 阿凡达、教父2 ⊃ 教父）已通过 router._match_titles 的系列片序号排除修复：命中片名后紧跟数字即视为系列新作问法，跳过该命中。"
+      ]
+    }
+  },
+  "metrics": {
+    "n": 15,
+    "errors": 0,
+    "item_pass_rate": 1.0,
+    "route_accuracy": 1.0,
+    "comparison_flag_accuracy": 1.0,
+    "both_in_context_rate": 1.0,
+    "fields_accuracy": 1.0,
+    "field_cells": 56,
+    "rank_leak_free_rate": 1.0,
+    "refusal_accuracy": 1.0,
+    "missing_film_handling_rate": 1.0,
+    "latency": {
+      "count": 15,
+      "mean_ms": 1469.47,
+      "median_ms": 552.0,
+      "p95_ms": 1246.0,
+      "max_ms": 12993.0
+    },
+    "per_category": {
+      "both_missing": {
+        "n": 1,
+        "pass": 1.0,
+        "mean_latency_s": 0.46
+      },
+      "cross": {
+        "n": 3,
+        "pass": 1.0,
+        "mean_latency_s": 0.9983
+      },
+      "inc_inc": {
+        "n": 2,
+        "pass": 1.0,
+        "mean_latency_s": 0.5005
+      },
+      "main_main": {
+        "n": 3,
+        "pass": 1.0,
+        "mean_latency_s": 4.688
+      },
+      "mixed_lang": {
+        "n": 2,
+        "pass": 1.0,
+        "mean_latency_s": 0.531
+      },
+      "one_missing": {
+        "n": 2,
+        "pass": 1.0,
+        "mean_latency_s": 0.5735
+      },
+      "rank_mix": {
+        "n": 2,
+        "pass": 1.0,
+        "mean_latency_s": 0.6565
+      }
+    }
+  },
+  "timings": {
+    "layer_s": 22.044
+  },
+  "files": [
+    "layer6_compare.json",
+    "layer6_compare_details.jsonl",
+    "layer6_compare_report.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "not_executed",
+  "reason": "没有真实生成样本（未配置 API Key 或未执行 3/4 层）",
+  "metrics": {
+    "format_ok_rate": null,
+    "retry_recovery_rate": null,
+    "citation_valid_rate": null,
+    "unsupported_claim_rate": null
+  },
+  "note": "没有真实生成样本，四项工程指标全部为 null，不用 0 占位。"
+}
